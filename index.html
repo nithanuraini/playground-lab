@@ -240,6 +240,20 @@ dialog{width:min(565px,94vw);padding:0;border:none;border-radius:23px;color:var(
 @media(max-width:375px){nav a{font-size:.81rem}#refs .row>*{font-size:.8rem}}
 @media(max-width:340px){nav a{font-size:.76rem}#refs svg{display:none}}
 
+
+
+.chapter-map{border:none;margin:1.05rem 0 0;background:#f6f4fc;border-radius:13px;padding:.3rem 1rem}
+.chapter-map summary{justify-content:flex-start;gap:.5rem;color:#5d499c;font-size:.93rem;padding:.52rem 0}.chapter-map[open]{padding-bottom:1rem}.chapter-map summary::after{margin-left:auto}.chapter-map p{color:#524d68;margin:.6rem 0 1rem}.chapter-map .row{gap:.4rem}.chapter-map .chip{font-size:.85rem;background:white}.chapter-map strong.chip{background:var(--purple);color:white}
+.jump{display:flex;align-items:center;gap:.65rem 1.3rem;margin:1.1rem 0 1.5rem;padding:.45rem 0;border-block:1px solid var(--line);flex-wrap:wrap}.textjump{display:inline-flex;align-items:center;justify-content:center;gap:.38rem;font-size:.94rem;color:var(--dark);font-weight:700;min-height:36px}.textjump:hover{text-decoration:underline;text-underline-offset:.25rem}
+.pengantar h2,.worked h2{font-size:clamp(1.22rem,2vw,1.43rem);letter-spacing:-.024em;line-height:1.32}.pengantar p,.worked p,.insight p,.chapter-map p{color:#49455f;line-height:1.72;font-size:1.015rem;overflow-wrap:anywhere}.pengantar p{margin:.85rem 0}.worked{margin:1.6rem 0 .8rem;border:1px solid var(--edge);padding:1.35rem 1.46rem;border-radius:20px;background:linear-gradient(155deg,var(--fade) 0%,#fff 49%)}.headExample{display:flex;align-items:center;gap:.87rem}.headExample .star{width:63px;transform:rotate(5deg)}.headExample small{font-weight:700;color:var(--accent);display:block;margin-bottom:.1rem}
+.options{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.65rem;margin:1.05rem 0}.opt{display:flex;align-items:center;gap:.66rem;border:1px solid var(--edge);background:white;border-radius:12px;text-align:left;font-size:.95rem;font-weight:700;line-height:1.35;padding:.61rem .75rem;color:var(--ink2)}.opt span{overflow-wrap:anywhere}.opt b,.workedrows li>span{width:28px;height:28px;flex:none;display:grid;place-items:center;font-size:.87rem;border-radius:50%;background:var(--bg);color:var(--accent)}.opt:hover{background:var(--fade)}.opt[aria-pressed=true]{background:var(--bg);border-color:var(--accent);box-shadow:0 0 0 .5px var(--accent)}.opt[aria-pressed=true] b{background:var(--accent);color:white}
+.workedrows{padding:0;list-style:none;margin:1.3rem 0 1.15rem}.workedrows li{display:flex;gap:.9rem;align-items:flex-start;position:relative;margin-bottom:1rem}.workedrows li>span{font-weight:bold;position:relative;z-index:1}.workedrows li:not(:last-child):before{content:'';position:absolute;top:28px;bottom:-1.2rem;left:13px;width:2px;background:var(--edge)}.workedrows b,.lessoncall strong{color:var(--ink2)}.workedrows p,.lessoncall p{margin:.2rem 0 0;line-height:1.62}.lessoncall{border-radius:13px;background:var(--fade);padding:.95rem 1.15rem}.exActions{margin-top:1.2rem}.insight{display:flex;align-items:flex-start;gap:.8rem;background:#fffaeb;border-radius:14px;padding:1rem 1.1rem;margin-bottom:1.4rem}.insight p{font-size:.97rem;line-height:1.6;color:#644b23}.insight svg{color:#976210;margin-top:.12rem}
+.presetControls{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;margin:-.15rem 0 1.15rem;font-size:.89rem;color:#534b6d}.presetControls>span:first-child{font-weight:700;margin-right:.2rem}.smallpreset{padding:.5rem .78rem;background:#fff;border:1px solid var(--line);color:var(--dark);font-weight:700;font-size:.88rem;border-radius:12px}.smallpreset[aria-pressed=true]{background:#e9e1ff;border-color:#9372e6}.smallpreset:hover{background:#eee8fc}#currentSet{font-style:italic;margin-left:auto}.more-source{margin-top:.3rem}.more-source .link{font-size:.85rem}.lessonback{margin-top:1.1rem}
+@media(max-width:550px){
+ .chapter-map{padding:.22rem .8rem}.chapter-map summary{font-size:.86rem}.jump{gap:.5rem;justify-content:space-between;margin:.92rem 0 1.25rem}.textjump{font-size:.85rem}.textjump svg{display:none}.worked{margin:1.4rem -.45rem .8rem;padding:1rem .9rem}.headExample{gap:.65rem}.headExample .star{width:50px}.headExample h2{font-size:1.12rem}.opt{gap:.45rem;padding:.6rem .48rem;font-size:.86rem}.opt b,.workedrows li>span{width:23px;height:23px;font-size:.82rem}.workedrows li:not(:last-child):before{left:11px;top:23px}.workedrows li{gap:.6rem}.options{gap:.5rem}.lessoncall,.insight{padding:.85rem}.insight{gap:.58rem}.exActions{gap:.55rem}.exActions button{padding:.65rem .7rem;font-size:.84rem}.exActions svg{display:none}#currentSet{flex-basis:100%;margin-top:.15rem}.smallpreset{padding:.45rem .58rem}.pengantar p,.worked p,.chapter-map p{font-size:1rem;line-height:1.62}}
+
+
+.opt,.smallpreset{transition:border-color .1s}.options .opt[aria-pressed=true]{background:var(--bg)}
 </style></head>
 <body><header></header><main id="main"></main><footer></footer>
 <dialog id="modal" aria-labelledby="modtitle"></dialog><div role="status" id="toast"></div>
@@ -268,7 +282,7 @@ const sources={
  turn:['CIPD · Turnover, hlm. 38','https://www.cipd.org/globalassets/media/knowledge/knowledge-hub/reports/resourcing-and-talent-planning-2020_tcm18-85530.pdf#page=38']
 };
 for (let [id,desc] of Object.entries({recruitment:'Recruitment',induction:'Onboarding',reward:'Reward',performance:'Kinerja','relations-employees':'Hubungan kerja'})) sources[id]=['CIPD · '+desc,'https://www.cipd.org/en/knowledge/factsheets/'+id+'-factsheet/'];
-const L={}, list=[], G={}, F=(v)=>(Math.abs(v)<.005?0:v).toLocaleString('id-ID',{maximumFractionDigits:2}), money=(v)=>'Rp'+F(v)+' jt', pct=v=>F(v)+'%', R=(label,value,bars,say,kind='')=>({label,value,bars,say,kind});
+const L={}, list=[], G={}, F=(v)=>(Math.abs(v)<.005?0:v).toLocaleString('id-ID',{maximumFractionDigits:2}), money=(v)=>(v<-.00499?'−':'')+'Rp'+F(Math.abs(v))+' jt', pct=v=>F(v)+'%', R=(label,value,bars,say,kind='')=>({label,value,bars,say,kind});
 let sub='hr',ch='';
 function add(id,title,desc,links,source,info){
  let it={id,title,desc,sub,ch,related:links.split(' '),source,...info};L[id]=it;list.push(it);
@@ -340,7 +354,7 @@ path('od','OD, engagement & suksesi','Organization development (OD) memperbaiki 
 
 sub='biz';ch='Keuangan';
 calc('profit','Omzet sampai laba bersih','Revenue adalah penjualan bersih. Setelah HPP (COGS) tersisa laba kotor. Beban operasi (OPEX) mengurangi laba operasi. Contoh ini mengabaikan pos nonoperasional lain.','GPM = laba kotor ÷ omzet. OPM = laba operasi ÷ omzet. NPM = laba bersih ÷ omzet. Semua margin dalam persen.',
-'Omzet (Rp jt):1000:50:2000:10|HPP (Rp jt):600:0:1800:10|OPEX (Rp jt):250:0:1200:5|Bunga & pajak (Rp jt):50:0:300:5',(a,b,c,d)=>{let n=a-b-c-d;return R(n<0?'Rugi bersih':'Laba bersih',money(n),[['Omzet',a],['Laba kotor',a-b],['Operasi',a-b-c],['Bersih',n]],'GPM '+pct((a-b)/a*100)+' · OPM '+pct((a-b-c)/a*100)+' · NPM '+pct(n/a*100)+'. '+(n<0?'Beban melebihi penjualan. Cek pos terbesar.':'Setiap Rp100 penjualan menyisakan Rp'+F(n/a*100)+' laba bersih.'))},'cash ecto return','finance','Naikkan HPP sampai laba bersih habis. Beban mana yang paling berdampak?');
+'Omzet (Rp jt):1000:50:2000:10|HPP (Rp jt):600:0:1800:10|OPEX (Rp jt):250:0:1200:5|Bunga & pajak (Rp jt):50:0:300:5',(a,b,c,d)=>{let n=a-b-c-d;return R(n<0?'Rugi bersih':'Laba bersih',money(Math.abs(n)),[['Omzet',a],['Laba kotor',a-b],['Operasi',a-b-c],['Bersih',n]],'GPM '+pct((a-b)/a*100)+' · OPM '+pct((a-b-c)/a*100)+' · NPM '+pct(n/a*100)+'. '+(n<0?'Beban melebihi penjualan. Cek pos terbesar.':'Setiap Rp100 penjualan menyisakan Rp'+F(n/a*100)+' laba bersih.'))},'cash ecto return','finance','Naikkan HPP sampai laba bersih habis. Beban mana yang paling berdampak?');
 calc('return','ROI, ROA & ROE','ROI menilai hasil suatu investasi. ROA dan ROE menghubungkan laba bersih dengan rata-rata aset dan ekuitas perusahaan. Gunakan periode sebanding.','ROI = (manfaat − biaya) ÷ biaya. ROA = laba ÷ aset rata-rata. ROE = laba ÷ ekuitas rata-rata. Semua dikali 100%.',
 'Manfaat proyek (Rp jt):140:0:500|Biaya proyek (Rp jt):100:1:400|Laba perusahaan (Rp jt):80:-100:300|Aset rata-rata (Rp jt):800:10:2000:10|Ekuitas rata-rata (Rp jt):400:10:1500:10',(a,b,c,d,e)=>e>d?'Pada model sederhana ini ekuitas tidak melebihi aset.':R('ROI proyek',pct((a-b)/b*100),[['ROI',(a-b)/b*100],['ROA',100*c/d],['ROE',100*c/e]],'ROE bisa naik saat ekuitas mengecil. Periksa utang dan risikonya sebelum menyimpulkan kinerja membaik.'),'profit liquid learn','roa','Pertahankan laba, lalu kecilkan ekuitas. Periksa perubahan ROE.');
 calc('cash','Arus kas, burn rate & runway','Arus kas menghitung uang yang benar-benar berpindah. Penjualan kredit bisa menghasilkan laba sebelum kas diterima.','Arus kas bersih = penerimaan − pengeluaran. Runway = kas awal tersedia ÷ pengeluaran bersih bulanan positif.',
@@ -351,14 +365,14 @@ calc('cycle','Cash conversion cycle','DIO adalah lama stok tersimpan. DSO adalah
 'DIO (hari):25:0:120|DSO (hari):40:0:120|DPO (hari):30:0:120',(a,b,c)=>R('Siklus kas',(a+b-c)+' hari',[['Stok',a],['Piutang',b],['Utang usaha',c]],a+b<c?'Rata-rata kas masuk lebih dulu daripada pembayaran pemasok. Periksa konsistensi antarpesanan.':'Dana terikat sekitar '+(a+b-c)+' hari. Coba percepat penagihan dengan memastikan invoice lengkap sejak awal.'),'cash liquid quality','cash','Turunkan DSO sepuluh hari. Berapa lama modal sekarang terikat?');
 ch='Anggaran & perencanaan';
 calc('bep','Break-even point (BEP)','Berapa penempatan kandidat agar bisnis rekrutmen mencapai titik impas? Setiap fee dikurangi biaya variabel akan menyumbang untuk menutup biaya tetap.','Kontribusi = fee − biaya variabel per hire. BEP unit = biaya tetap ÷ kontribusi, dibulatkan ke atas untuk unit utuh.',
-'Biaya tetap (Rp ribu):2000:100:10000:100|Fee per hire (Rp ribu):500:50:2000:25|Biaya per hire (Rp ribu):100:0:1500:25|Jumlah hire:5:0:30',(a,b,c,d)=>{let m=b-c;return R('Minimum hire',m<=0?'Tidak tercapai':Math.ceil(a/m)+' orang',[['Omzet',b*d],['Biaya total',a+c*d],['Laba',d*m-a]],'Laba pada '+d+' hire = Rp'+F((d*m-a)*1000)+'. '+(m>0?'Kontribusi Rp'+F(m*1000)+' per hire. Omzet impas teoretis Rp'+F(a/m*b*1000)+'.':'Fee perlu melebihi biaya variabel agar biaya tetap bisa tertutup.'),'bep')},'profit hire budget','bep','Samakan fee dan biaya per hire. Bisakah tambahan volume menutup biaya tetap?');
+'Biaya tetap (Rp ribu):2000:100:10000:100|Fee per hire (Rp ribu):500:50:2000:25|Biaya per hire (Rp ribu):100:0:1500:25|Jumlah hire:5:0:30',(a,b,c,d)=>{let m=b-c;return R('Minimum hire',m<=0?'Tidak tercapai':Math.ceil(a/m)+' orang',[['Omzet',b*d],['Biaya total',a+c*d],['Laba',d*m-a]],(d*m===a?'Tepat impas pada '+d+' penempatan. ':('Pada '+d+' penempatan, '+(d*m<a?'rugi':'laba')+' sebesar Rp'+F(Math.abs(d*m-a)*1000)+'. '))+(m>0?'Kontribusi Rp'+F(m*1000)+' per hire. Omzet impas teoretis Rp'+F(a/m*b*1000)+'.':'Fee perlu melebihi biaya variabel agar biaya tetap bisa tertutup.'),'bep')},'profit hire budget','bep','Samakan fee dan biaya per hire. Bisakah tambahan volume menutup biaya tetap?');
 calc('budget','Budget, actual & variance','Budget adalah rencana yang disetujui. Actual adalah realisasi. Forecast memperbarui perkiraan berdasarkan bukti baru. Contoh ini memakai anggaran biaya.','Variance = aktual − anggaran. Variance % = variance ÷ anggaran × 100%',
 'Budget (Rp jt):100:1:500|Aktual (Rp jt):115:0:600|Target output:500:1:900|Output aktual:600:1:1000',(a,b,c,d)=>R('Selisih biaya',pct((b-a)/a*100),[['Anggaran',a],['Realisasi',b]],'Biaya per unit berubah dari Rp'+F(a*1e6/c)+' menjadi Rp'+F(b*1e6/d)+'. '+(b/d<a/c?'Biaya per unit turun meski total biaya mungkin naik.':'Periksa harga input dan volume.')),'quality profit growth','finance','Naikkan output aktual. Bandingkan biaya per unit dan selisih total biaya.');
 calc('growth','Pertumbuhan & CAGR','MoM membandingkan dengan bulan lalu. YoY membandingkan periode yang sama setahun lalu. CAGR meratakan pertumbuhan majemuk per tahun.','Pertumbuhan total = (akhir ÷ awal − 1) × 100%. CAGR = ((akhir ÷ awal)^(1 ÷ tahun) − 1) × 100%.',
 'Omzet awal (Rp jt):100:1:1000|Omzet akhir (Rp jt):144:0:2000|Selang tahun:2:1:10',(a,b,c)=>R('Pertumbuhan per tahun',pct((Math.pow(b/a,1/c)-1)*100),[['Awal',a],['Akhir',b]],'Pertumbuhan keseluruhan '+pct((b/a-1)*100)+'. CAGR tidak menggambarkan fluktuasi di antara kedua titik.'),'budget sales profit','finance','Ubah durasi dari dua tahun ke empat tahun. Mengapa CAGR turun saat omzet akhir lebih tinggi dari awal?');
 ch='Human capital';
 calc('ecto','Employee Cost to Omzet','ECTO menunjukkan porsi omzet bersih yang setara dengan biaya tenaga kerja. Gunakan cakupan biaya dan periode yang konsisten. Gaji produksi yang telah masuk HPP jangan dibebankan dua kali.','ECTO = seluruh biaya karyawan ÷ omzet bersih × 100%. Batas anggaran simulasi = omzet × target.',
-'Omzet (Rp miliar):10:0.5:25:0.5|Biaya karyawan (Rp miliar):1.5:0:6:0.1|Target latihan (%):15:1:60',(a,b,c)=>{let x=b/a*100;return R('ECTO',pct(x),[['ECTO',x],['Target latihan',c]],'Pada target '+pct(c)+', anggaran setara Rp'+F(a*c/100)+' miliar. '+(x>c+1e-8?'Di atas target latihan. Cek perubahan omzet dan produktivitas sebelum menyimpulkan ada kelebihan orang.':'Dalam target latihan. Tetap cek margin dan beban kerja.')+' Target ini untuk latihan dan bisa kamu ubah.','ring')},'profit hc payroll i30414','i30414','Ubah omzet dari Rp10 miliar ke Rp6 miliar, biarkan biaya tetap. Perhatikan lonjakan ECTO.');
+'Omzet (Rp miliar):10:0.5:25:0.5|Biaya karyawan (Rp miliar):1.5:0:6:0.1|Target latihan (%):15:1:60',(a,b,c)=>{let x=b/a*100;return R('ECTO',pct(x),[['ECTO',x],['Target latihan',c]],'Pada target '+pct(c)+', anggaran setara Rp'+F(a*c/100)+' miliar. '+(x>c+1e-8?'Di atas target latihan. Cek perubahan omzet dan produktivitas sebelum menyimpulkan ada kelebihan orang.':'Dalam target latihan. Tetap cek margin dan beban kerja.')+' Target ini untuk latihan dan bisa kamu ubah.','ring')},'profit hc payroll i30414','i30414','Ubah omzet dari Rp10 miliar ke Rp6 miliar dan biarkan biaya tetap. Berapa omzet yang dibutuhkan untuk kembali ke target?');
 calc('hc','RPE, PPE & nilai tambah','Revenue per employee (RPE) dan profit per employee (PPE) memberi konteks skala tim. Bandingkan unit dengan model bisnis dan outsourcing yang sepadan.','RPE = omzet ÷ HC rata-rata. PPE = laba bersih ÷ HC rata-rata. HCROI versi latihan = (omzet − beban selain tenaga kerja) ÷ biaya tenaga kerja.',
 'Omzet (Rp jt):1000:10:3000:10|Laba bersih (Rp jt):100:-300:1000:10|HC rata-rata:50:1:600|Biaya tenaga kerja (Rp jt):150:1:1000',(a,b,c,d)=>R('Omzet per orang',money(a/c),[['RPE',a/c],['PPE',b/c]],'PPE '+money(b/c)+'. Jika semua komponen lain sudah tercakup dalam laba, HCROI versi ini '+F((b+d)/d)+'×. Dokumentasikan definisi biaya sebelum membandingkan antarorganisasi.'),'ecto plan i30414','i30414','Naikkan HC tanpa perubahan omzet. Apakah ini cukup untuk menilai tiap individu?');
 ch='Sales & marketing';
@@ -617,6 +631,2620 @@ q(2,'i30435','Tim SDM memisahkan penugasan proyek dari pekerjaan utama. Laporan 
 q(2,'ads','Setiap pesanan memerlukan rata-rata dua jam recruiter. Kapasitas tersisa 30 jam. Apakah kampanye ini layak digandakan dengan pola yang sama?','Tinjau margin dan kapasitas dulu. Saat ini rugi kontribusi dan jam kurang.|Gandakan karena ROAS mencapai 4×|Gandakan karena 20 order pasti menutup biaya','Kontribusi sebelum iklan Rp2,4 juta, di bawah biaya Rp3 juta. Butuh 40 jam, jadi ada kekurangan 10 jam. Perbaiki harga atau biaya dan cek kapasitas sebelum menambah permintaan.','Kampanye layanan CV','20 order~Rp12 jt|Margin praiklan~20%|Iklan~Rp3 jt');
 
 
+const expanded={
+ "brief": {
+  "ask": "Kapan tim sungguh perlu orang baru?",
+  "intro": [
+   "Ketika kepala gudang meminta satu admin, cari tahu dulu pekerjaan apa yang tertunda, siapa yang menunggu, dan konsekuensi keterlambatannya. Ikuti satu transaksi dari barang datang sampai laporan selesai. Waktu yang habis untuk bekerja dan waktu yang habis untuk menunggu persetujuan menuntut solusi berbeda.",
+   "Hasil analisis ini masuk ke hiring brief, yaitu kesepakatan kerja antara HR dan manajer peminta. Tuliskan hasil yang diharapkan, tugas paling sering, batas wewenang, keterampilan yang harus sudah dimiliki, hal yang dapat diajarkan, rentang imbalan, serta cara menguji kandidat. Minta pemilik keputusan menyetujuinya sebelum kamu mencari orang."
+  ],
+  "cases": [
+   {
+    "title": "Admin stok",
+    "story": "Setiap sore, tim penjualan memakai data yang tertinggal satu hari. Kepala gudang meminta admin yang “teliti dan cepat”. Bagaimana mengubah dua kata itu menjadi kriteria?",
+    "rows": [
+     [
+      "Hasil yang ditunggu",
+      "Sebelum pukul 16.00, laporan menunjukkan transaksi yang cocok dan daftar selisih yang perlu diperiksa."
+     ],
+     [
+      "Bukti keterampilan",
+      "Berikan 20 transaksi fiktif dengan dua selisih. Minta kandidat menemukan keduanya dan menjelaskan sumber perbedaan."
+     ],
+     [
+      "Ruang untuk belajar",
+      "Jika sistem gudang bisa diajarkan dalam orientasi, uji logika pencocokan data lebih dahulu."
+     ]
+    ],
+    "lesson": "Kamu sekarang punya tugas seleksi yang langsung berkaitan dengan hasil kerja. Uji tingkat kesulitannya pada staf berpengalaman sebelum menetapkan ambang kelulusan."
+   },
+   {
+    "title": "Admin tambahan",
+    "story": "Di gudang lain, admin menyelesaikan laporan pukul 14.00. Namun data baru dipublikasikan pukul 18.00 setelah kepala gudang menyetujui setiap transaksi.",
+    "rows": [
+     [
+      "Petakan jeda",
+      "Empat jam terpakai untuk menunggu keputusan."
+     ],
+     [
+      "Uji perubahan",
+      "Sepakati dua jadwal pemeriksaan dan petugas pengganti yang sah ketika kepala gudang berhalangan."
+     ],
+     [
+      "Nilai hasil",
+      "Catat waktu terbit dan jumlah selisih selama dua minggu."
+     ]
+    ],
+    "lesson": "Jika laporan kini tepat waktu dan tetap akurat, hitung kembali kebutuhan orang berdasarkan pekerjaan yang benar-benar tersisa."
+   }
+  ],
+  "insight": "Saat menerima permintaan rekrutmen, coba tanyakan, “Kalau orang ini sudah bergabung, hasil apa yang seharusnya mulai terlihat berbeda?”"
+ },
+ "funnel": {
+  "ask": "Di tahap mana pelamar berhenti?",
+  "intro": [
+   "Bayangkan semua lamaran satu lowongan dikelompokkan berdasarkan minggu masuk. Ikuti kelompok itu dari seleksi CV sampai hari pertama kerja. Setiap tahap menyaring sebagian pelamar. Perbandingan dua tahap yang berdekatan memberitahumu di mana perlu mencari penyebab, sedangkan konversi akhir menunjukkan hasil seluruh proses.",
+   "Hitung orang unik pada setiap tahap dan sepakati perlakuan untuk kandidat yang masih menunggu. Mencampur lamaran bulan ini dengan orang yang mulai bekerja bulan ini bisa menghasilkan rasio aneh karena mereka mungkin berasal dari gelombang yang berbeda."
+  ],
+  "cases": [
+   {
+    "title": "Data awal",
+    "story": "Sebuah toko memproses 120 pelamar hingga seluruh keputusan selesai. Ada 30 orang yang diwawancarai dan 6 orang yang mulai bekerja.",
+    "rows": [
+     [
+      "Seleksi awal",
+      "30 ÷ 120 = 25%. Satu dari empat pelamar sampai ke wawancara."
+     ],
+     [
+      "Setelah wawancara",
+      "6 ÷ 30 = 20%. Lima wawancara menghasilkan satu orang yang mulai bekerja."
+     ],
+     [
+      "Konversi total",
+      "6 ÷ 120 = 5%. Hasil ini juga dapat diperoleh dari 25% × 20%."
+     ]
+    ],
+    "lesson": "Untuk merencanakan enam penerimaan serupa, 120 pelamar bisa menjadi asumsi awal. Perbarui estimasi ketika kanal atau syarat jabatan berubah."
+   },
+   {
+    "title": "Wawancara bertambah",
+    "story": "Tim melonggarkan seleksi CV. Dari 120 pelamar, kini 60 diwawancarai. Jumlah yang bergabung tetap 6.",
+    "rows": [
+     [
+      "Perubahan pertama",
+      "Proporsi yang diwawancarai naik dari 25% ke 50%."
+     ],
+     [
+      "Perubahan kedua",
+      "Konversi setelah wawancara turun menjadi 6 ÷ 60 = 10%."
+     ],
+     [
+      "Beban tim",
+      "Tambahan 30 wawancara selama 30 menit menghabiskan 15 jam per pewawancara."
+     ]
+    ],
+    "lesson": "Konversi akhir tetap 5%. Periksa apakah kandidat mundur karena tawaran, jadwal, atau kecocokan kompetensi sebelum kembali memperketat seleksi."
+   }
+  ],
+  "insight": "Pisahkan “ditolak perusahaan”, “mundur sendiri”, dan “belum ada keputusan”. Ketiganya menghasilkan tindak lanjut yang berbeda.",
+  "preset": [
+   120,
+   60,
+   6
+  ]
+ },
+ "interview": {
+  "ask": "Bagaimana membedakan jawaban lancar dari bukti keterampilan?",
+  "intro": [
+   "Wawancara terstruktur memberi setiap kandidat kesempatan menunjukkan kompetensi yang sama. Sebelum bertemu kandidat, tentukan perilaku yang dicari dan contoh jawaban untuk setiap tingkat skor. Untuk akurasi stok, misalnya, cari kemampuan menelusuri sumber selisih, mengecek ulang, dan melaporkan temuan.",
+   "Dalam BEI, minta kandidat menceritakan satu kejadian yang sudah dialaminya. Catat konteks dan tugasnya, lalu gali langkah yang ia lakukan sendiri serta hasil yang bisa diperiksa. Gunakan pertanyaan inti yang konsisten. Pertanyaan lanjutan boleh mengikuti bagian cerita yang belum jelas."
+  ],
+  "cases": [
+   {
+    "title": "Bukti kuat",
+    "story": "Kandidat bercerita, “Catatan sistem menunjukkan 120 dus, tetapi di rak ada 114. Saya diminta menjelaskan selisih sebelum tutup buku.”",
+    "rows": [
+     [
+      "Tindakan",
+      "Ia menghitung ulang bersama petugas lain dan mencocokkan nomor pengiriman dengan mutasi sistem."
+     ],
+     [
+      "Hasil",
+      "Enam dus sudah dikirim, tetapi bukti serah terimanya belum tercatat. Ia meminta pihak berwenang memperbaiki transaksi."
+     ],
+     [
+      "Skor contoh",
+      "Beri 3 dari 3 untuk penelusuran jika rubrik mensyaratkan pengecekan silang, sumber selisih, dan penyelesaian yang terverifikasi."
+     ]
+    ],
+    "lesson": "Tuliskan bukti perilaku dalam catatan panel. Penilai berikutnya dapat memahami mengapa skor itu diberikan."
+   },
+   {
+    "title": "Jawaban samar",
+    "story": "Kandidat lain menyampaikan, “Tim saya selalu berhasil menyelesaikan selisih stok, kok.” Ia terdengar sangat yakin.",
+    "rows": [
+     [
+      "Gali kejadian",
+      "“Boleh ceritakan satu selisih terakhir yang Anda tangani?”"
+     ],
+     [
+      "Pisahkan peran",
+      "“Bagian mana yang Anda periksa dan apa yang ditemukan?”"
+     ],
+     [
+      "Verifikasi",
+      "“Bagaimana Anda mengetahui catatannya sudah benar?” Jika belum jelas, gunakan tes kerja setara untuk seluruh kandidat."
+     ]
+    ],
+    "lesson": "Catat bukti yang masih kurang. Hindari menyimpulkan kandidat tidak kompeten hanya karena contoh pertamanya terlalu umum."
+   }
+  ],
+  "insight": "Minta semua pewawancara menilai secara mandiri sebelum berdiskusi. Saat skor berbeda, bandingkan bukti yang dicatat masing-masing."
+ },
+ "hire": {
+  "ask": "Mengapa kandidat menerima tawaran tetapi biaya per hire masih tinggi?",
+  "intro": [
+   "Ada dua keputusan yang terpisah dalam sebuah penawaran. Kandidat bisa menerima offer hari ini, lalu memerlukan waktu untuk menyelesaikan serah terima di perusahaan lama. Karena itu, bedakan status menerima, menunggu mulai, batal, dan benar-benar mulai bekerja.",
+   "Untuk menghitung biaya per hire, jumlahkan biaya kanal, asesmen, jasa pihak ketiga serta bagian waktu tim yang dipakai merekrut. Gunakan cakupan yang sama antarperiode. Jika perusahaan menanggung biaya bersama untuk beberapa lowongan, catat cara membaginya agar satu lowongan tidak menanggung semua biaya."
+  ],
+  "cases": [
+   {
+    "title": "Enam orang masuk",
+    "story": "Dalam satu gelombang, biaya iklan dan tes Rp5 juta, waktu tim senilai Rp7 juta. Dari 10 tawaran, 8 diterima dan 6 orang sudah masuk.",
+    "rows": [
+     [
+      "Biaya total",
+      "Rp5 juta + Rp7 juta = Rp12 juta."
+     ],
+     [
+      "Penerimaan tawaran",
+      "8 ÷ 10 = 80%. Dua kandidat tidak menerima tawaran."
+     ],
+     [
+      "Biaya per hire",
+      "Rp12 juta ÷ 6 = Rp2 juta per orang yang benar-benar mulai bekerja."
+     ]
+    ],
+    "lesson": "Hubungi dua penerima yang belum masuk untuk mengonfirmasi jadwal. Jangan langsung mengklasifikasikan mereka sebagai batal."
+   },
+   {
+    "title": "Delapan orang masuk",
+    "story": "Dua orang yang tertunda akhirnya masuk pada minggu berikutnya tanpa tambahan biaya. Kamu memperbarui laporan untuk kelompok semula.",
+    "rows": [
+     [
+      "Penerimaan tetap",
+      "Delapan dari sepuluh tawaran masih berarti 80%."
+     ],
+     [
+      "Biaya berubah",
+      "Rp12 juta ÷ 8 = Rp1,5 juta per orang."
+     ],
+     [
+      "Selisih",
+      "Biaya rata-rata turun Rp500 ribu per orang meskipun total pengeluaran tetap Rp12 juta."
+     ]
+    ],
+    "lesson": "Perubahan tersebut berasal dari kelengkapan hasil rekrutmen. Catat tanggal laporan agar pembaca mengerti mengapa angka sebelumnya lebih tinggi."
+   }
+  ],
+  "insight": "Simpan dua tanggal terpisah di ATS, tanggal tawaran diterima dan tanggal mulai kerja aktual. Keduanya menjawab pertanyaan berbeda.",
+  "preset": [
+   12,
+   10,
+   8,
+   8
+  ]
+ },
+ "speed": {
+  "ask": "Mengapa posisi lama kosong padahal seleksinya cepat?",
+  "intro": [
+   "Bayangkan dua stopwatch. Yang pertama dimulai saat posisi resmi dibuka. Yang kedua baru berjalan ketika kandidat yang akhirnya diterima masuk proses. Pada latihan ini keduanya berhenti saat tawaran diterima, sehingga selisihnya menunjukkan berapa lama posisi sudah terbuka sebelum kandidat tersebut muncul.",
+   "Kamu perlu menyepakati hari kalender atau hari kerja serta cara menangani posisi yang sempat dibekukan. Jika operasional perlu tahu kapan orang siap bertugas, tambahkan ukuran sampai tanggal masuk dan masa adaptasi. Tanggal menerima tawaran belum memberi tahu kapan kapasitas tim benar-benar bertambah."
+  ],
+  "cases": [
+   {
+    "title": "Menunggu kandidat",
+    "story": "Posisi dibuka hari ke-0. Kandidat terpilih masuk hari ke-12, menerima tawaran hari ke-32. Tim menjanjikan batas 30 hari.",
+    "rows": [
+     [
+      "Waktu posisi",
+      "32 − 0 = 32 hari, dua hari di atas SLA internal."
+     ],
+     [
+      "Waktu kandidat",
+      "32 − 12 = 20 hari sejak kandidat tersebut masuk."
+     ],
+     [
+      "Jeda pertama",
+      "Ada 12 hari sebelum kandidat terpilih muncul. Periksa respons kanal dan waktu persetujuan iklan."
+     ]
+    ],
+    "lesson": "Lihat juga kapan kandidat layak pertama hadir. Kandidat terpilih masuk belakangan belum tentu berarti sourcing lambat."
+   },
+   {
+    "title": "Seleksi panjang",
+    "story": "Posisi kedua juga terisi pada hari ke-32. Kandidat terpilih sudah melamar pada hari ke-4.",
+    "rows": [
+     [
+      "Waktu posisi",
+      "Tetap 32 hari dan tetap melewati SLA dua hari."
+     ],
+     [
+      "Waktu kandidat",
+      "32 − 4 = 28 hari, delapan hari lebih lama dari contoh pertama."
+     ],
+     [
+      "Cari antrean",
+      "Bandingkan tanggal tes, rapat penilai, persetujuan gaji, dan pengiriman penawaran."
+     ]
+    ],
+    "lesson": "Jika 12 hari habis menunggu persetujuan gaji, usulkan rentang yang disetujui sebelum wawancara dan jalur eskalasi untuk pengecualian."
+   }
+  ],
+  "insight": "Pisahkan waktu kerja aktif dan waktu menunggu. Perbaikan biasanya lebih mudah dirancang setelah kamu tahu siapa menunggu keputusan siapa.",
+  "preset": [
+   4,
+   32,
+   30
+  ]
+ },
+ "onboard": {
+  "ask": "Bagaimana memastikan orang baru benar-benar siap bekerja?",
+  "intro": [
+   "Onboarding membantu orang baru memahami ekspektasi, mengenali orang yang dapat membantu, dan membuktikan bahwa ia bisa menyelesaikan tugas dengan aman. Urutkan pengalaman belajarnya dari melihat contoh, mencoba dengan pendamping, sampai mengerjakan tugas sendiri dengan pemeriksaan hasil.",
+   "HR mengoordinasikan kesiapan administrasi dan akses. Atasan menentukan hasil kerja serta standar mutu. Pendamping membantu menjelaskan kebiasaan kerja sehari-hari. Tetapkan siapa yang menutup setiap kendala agar karyawan baru tidak perlu berkeliling mencari orang yang bisa mengambil keputusan."
+  ],
+  "cases": [
+   {
+    "title": "Minggu pertama",
+    "story": "Seorang admin order akan mulai hari Senin. Sasaran hari Jumat adalah memproses lima pesanan latihan dengan benar dan mengenali pesanan yang wajib dieskalasi.",
+    "rows": [
+     [
+      "Sebelum masuk",
+      "Atasan menyiapkan lima pesanan anonim dan satu kasus harga tidak sesuai. HR memeriksa jadwal serta kesiapan alat."
+     ],
+     [
+      "Saat latihan",
+      "Pendamping memperagakan satu transaksi, lalu meminta admin menjelaskan ulang langkahnya dengan kata-katanya sendiri."
+     ],
+     [
+      "Uji mandiri",
+      "Periksa akurasi data dan alasan mengapa pesanan bermasalah ditahan."
+     ]
+    ],
+    "lesson": "Kalau lima pesanan benar tetapi pengecualian harga terlewat, jadwalkan latihan penanganan pengecualian sebelum memberi wewenang lebih luas."
+   },
+   {
+    "title": "Hari ke-30",
+    "story": "Setelah sebulan, admin hanya menyelesaikan 60 dari target 80 pesanan per hari. Catatan menunjukkan ia kehilangan dua jam setiap hari karena menunggu akses.",
+    "rows": [
+     [
+      "Ukur waktu efektif",
+      "60 pesanan dalam 6 jam aktif = 10 pesanan per jam."
+     ],
+     [
+      "Bandingkan target",
+      "80 pesanan dalam 8 jam = 10 pesanan per jam."
+     ],
+     [
+      "Tindak lanjuti",
+      "Tentukan pemilik perbaikan akses, lalu ukur ulang volume dan akurasi setelah akses stabil."
+     ]
+    ],
+    "lesson": "Laju kerjanya sudah sesuai asumsi target. Memberi pelatihan kecepatan tambahan saja tidak akan mengembalikan dua jam yang hilang."
+   }
+  ],
+  "insight": "Pada setiap check-in, tanyakan tugas apa yang sudah bisa dilakukan mandiri, apa yang masih membingungkan, dan hambatan apa yang harus dibereskan atasan."
+ },
+ "absence": {
+  "ask": "Mengapa jam lembur naik meski ketidakhadiran tetap?",
+  "intro": [
+   "Absensi menjawab berapa jam yang semula dijadwalkan lalu tidak dijalani. Lembur menjawab berapa banyak jam tambahan yang benar-benar dikerjakan. Seseorang bisa absen pada shift pagi, lalu pekerja lain menggantikan sebagian pekerjaannya setelah shift malam. Dua catatan tersebut tetap perlu disimpan terpisah.",
+   "Tentukan kalender, unit kerja, dan kategori absen yang masuk analisis. Dalam latihan ini, cuti terencana sudah dikeluarkan dari jadwal. Jika satu tim mencatat hari sedangkan tim lain mencatat jam, ubah dengan durasi shift yang benar sebelum digabungkan."
+  ],
+  "cases": [
+   {
+    "title": "Jadwal awal",
+    "story": "Satu tim memiliki 1.600 jam terjadwal, 40 jam absen dan 80 jam lembur dalam satu bulan.",
+    "rows": [
+     [
+      "Ketidakhadiran",
+      "40 ÷ 1.600 = 2,5%. Penyebutnya adalah jam yang semula dijadwalkan."
+     ],
+     [
+      "Jam aktual",
+      "1.600 − 40 + 80 = 1.640 jam. Dari jumlah itu, 1.560 jam merupakan jam reguler."
+     ],
+     [
+      "Porsi lembur",
+      "80 ÷ 1.640 = 4,88% dari seluruh waktu kerja aktual."
+     ]
+    ],
+    "lesson": "Bahkan jika seluruh 40 jam absen diganti satu per satu, masih ada 40 jam lembur yang perlu dijelaskan dari data operasional."
+   },
+   {
+    "title": "Lembur dua kali lipat",
+    "story": "Pada bulan berikutnya, jadwal dan jam absen sama, tetapi lembur bertambah menjadi 160 jam.",
+    "rows": [
+     [
+      "Porsi absen",
+      "Tetap 2,5% karena pembilang dan penyebutnya tidak berubah."
+     ],
+     [
+      "Porsi lembur",
+      "160 ÷ (1.560 + 160) = 9,30%."
+     ],
+     [
+      "Telusuri penyebab",
+      "Bandingkan waktu lembur dengan order mendadak, waktu mesin berhenti, pekerjaan ulang dan distribusi keahlian per shift."
+     ]
+    ],
+    "lesson": "Jika lembur terkonsentrasi pada operator yang menguasai satu mesin, kaji pelatihan silang dan penjadwalan bersama tim operasional."
+   }
+  ],
+  "insight": "Rasio ini mengukur pola waktu kerja. Pemeriksaan kepatuhan lembur dan penghitungan upahnya membutuhkan data serta ketentuan tersendiri.",
+  "preset": [
+   1600,
+   40,
+   160
+  ]
+ },
+ "contract": {
+  "ask": "Mengapa jabatan yang sama bisa memerlukan telaah kontrak berbeda?",
+  "intro": [
+   "Judul “admin” hanya memberi gambaran umum. Untuk menelaah bentuk hubungan kerja, periksa pekerjaan yang benar-benar dilakukan, alasan kebutuhan, dan peristiwa yang membuat pekerjaan selesai. Di Indonesia, aturan PKWT membatasi penggunaannya pada pekerjaan tertentu dan melarang masa percobaan dalam PKWT.",
+   "Saat menyiapkan dokumen, bedakan tanggal mulai, batas waktu, serta kriteria selesainya pekerjaan. Catat pihak yang memastikan hasil telah diterima. Verifikasi jenis pekerjaan, bentuk kesepakatan, pencatatan, hak pekerja dan kewajiban akhir menggunakan peraturan serta putusan yang berlaku pada saat penandatanganan."
+  ],
+  "cases": [
+   {
+    "title": "Proyek arsip",
+    "story": "Perusahaan membutuhkan admin untuk mendigitalisasi 8.000 berkas lama. Setelah semua dokumen diverifikasi dan diterima, tim proyek akan dibubarkan.",
+    "rows": [
+     [
+      "Periksa ruang lingkup",
+      "Susun daftar arsip yang masuk proyek, standar mutu hasil pindai dan pihak yang menerima hasil."
+     ],
+     [
+      "Periksa akhir pekerjaan",
+      "Apa yang terjadi jika volume berubah, berkas rusak, atau verifikasi memerlukan tambahan waktu?"
+     ],
+     [
+      "Siapkan telaah",
+      "Bawa uraian pekerjaan dan kriteria penerimaan kepada pihak yang berwenang untuk menilai kesesuaiannya dengan dasar PKWT."
+     ]
+    ],
+    "lesson": "Jumlah berkas dan bukti penyelesaian membuat kebutuhan proyek bisa diperiksa. Tetap verifikasi ketentuan spesifik sebelum memilih bentuk perjanjian."
+   },
+   {
+    "title": "Pekerjaan rutin",
+    "story": "Manajer lain meminta admin yang menerima order harian sepanjang tahun. Ia ingin menggunakan PKWT tiga bulan untuk menilai kecocokan.",
+    "rows": [
+     [
+      "Kenali kebutuhan",
+      "Penerimaan order terus berlangsung meski orang yang mengerjakannya berganti."
+     ],
+     [
+      "Uji alasan",
+      "Keinginan menilai kecocokan seseorang tidak dengan sendirinya menjadikan pekerjaan bersifat sementara."
+     ],
+     [
+      "Eskalasi",
+      "Minta telaah bentuk hubungan kerja yang sesuai dan rancang evaluasi kinerja yang sah."
+     ]
+    ],
+    "lesson": "Tunda penerbitan draf yang memuat masa percobaan PKWT. Perbaiki dasar dan isi dokumennya bersama penanggung jawab hukum ketenagakerjaan."
+   }
+  ],
+  "insight": "Jadikan uraian pekerjaan aktual sebagai lampiran telaah. Nama file kontrak dan permintaan lisan saja tidak memadai untuk menentukan status."
+ },
+ "relations": {
+  "ask": "Apa yang dilakukan HR ketika dua orang memberi cerita berbeda?",
+  "intro": [
+   "Saat menerima keluhan, pisahkan hal yang dilihat langsung, cerita dari pihak lain, dan kesimpulan pribadi. Tujuannya agar setiap pernyataan dapat diperiksa tanpa lebih dulu memutuskan siapa yang benar. Tanyakan juga apakah ada ancaman keselamatan atau risiko pembalasan yang membutuhkan tindakan segera.",
+   "Jelaskan proses, siapa yang akan menerima informasi, serta kapan pelapor memperoleh kabar berikutnya. Hindari menjanjikan kerahasiaan absolut jika sebagian informasi perlu dibagikan kepada pemeriksa yang berwenang. Simpan catatan dengan akses terbatas dan dokumentasikan alasan setiap keputusan."
+  ],
+  "cases": [
+   {
+    "title": "Laporan awal",
+    "story": "Seseorang berkata, “Sejak saya mengajukan keluhan, saya selalu dapat shift penutupan.” Ia khawatir atasannya sengaja membalas.",
+    "rows": [
+     [
+      "Ubah menjadi fakta",
+      "Catat tanggal keluhan, jadwal sebelum dan sesudahnya, siapa yang menyusun jadwal, dan dampak bagi pelapor."
+     ],
+     [
+      "Periksa pembanding",
+      "Lihat rotasi tim, ketersediaan staf dan permintaan tukar shift yang terdokumentasi."
+     ],
+     [
+      "Lindungi proses",
+      "Jika atasan yang dilaporkan mengatur jadwal, gunakan penelaah independen dan pantau risiko pembalasan."
+     ]
+    ],
+    "lesson": "Dua peristiwa yang berurutan perlu ditelusuri. Urutan waktunya saja belum membuktikan motif."
+   },
+   {
+    "title": "Bukti tidak lengkap",
+    "story": "Catatan menunjukkan empat shift penutupan berturut-turut. Dua merupakan permintaan tukar shift dari pelapor. Dua lainnya tidak memiliki alasan tercatat.",
+    "rows": [
+     [
+      "Pisahkan bukti",
+      "Dua jadwal punya penjelasan yang dapat diperiksa. Dua jadwal lainnya masih perlu klarifikasi."
+     ],
+     [
+      "Dengar kedua pihak",
+      "Mintakan keterangan tentang aturan rotasi serta siapa yang menyetujui perubahan."
+     ],
+     [
+      "Tutup dengan jelas",
+      "Catat hasil per temuan, tindak lanjut yang dapat dibagikan dan waktu pengecekan ulang."
+     ]
+    ],
+    "lesson": "Walaupun motif belum bisa dipastikan, proses penjadwalan tetap bisa diperbaiki dengan mencatat alasan setiap perubahan."
+   }
+  ],
+  "insight": "Contoh catatan yang netral adalah “Dua perubahan belum memiliki bukti persetujuan pada tanggal pemeriksaan.” Hindari menulis dugaan sebagai fakta."
+ },
+ "offboard": {
+  "ask": "Apa bukti bahwa serah terima benar-benar selesai?",
+  "intro": [
+   "Offboarding punya beberapa hasil yang perlu diperiksa secara terpisah. Pekerjaan terus berjalan, aset kembali, kewajiban administrasi dan pembayaran ditangani, serta akses informasi disesuaikan pada waktu yang disepakati. Satu tanda tangan tidak membuktikan bahwa semua sistem telah ditutup.",
+   "Pisahkan pemilik tugas dan pemeriksa. Atasan mengonfirmasi penerimaan pekerjaan, IT memverifikasi status akun, HR mengoordinasikan dokumen, dan payroll meninjau penghitungan akhir. Daftar kendali sebaiknya memuat tenggat, bukti, status, serta petugas yang menindaklanjuti pengecualian."
+  ],
+  "cases": [
+   {
+    "title": "Recruiter keluar",
+    "story": "Seorang recruiter menangani lima lowongan dan akan keluar hari Jumat. Tiga kandidat sudah memiliki jadwal wawancara pekan depan.",
+    "rows": [
+     [
+      "Inventaris",
+      "Buat daftar posisi aktif, status kandidat, janji komunikasi, dan tindakan terdekat dalam sistem yang aksesnya dibatasi."
+     ],
+     [
+      "Alihkan kepemilikan",
+      "Tunjuk recruiter pengganti untuk setiap posisi, pindahkan undangan rapat dan beri tahu pihak terkait seperlunya."
+     ],
+     [
+      "Uji serah terima",
+      "Minta pengganti membuka berkas yang berwenang ia lihat dan menjelaskan tiga agenda berikutnya."
+     ]
+    ],
+    "lesson": "Konfirmasi akses dan jadwal mencegah kandidat menunggu balasan di kotak masuk yang sudah tidak dipantau."
+   },
+   {
+    "title": "Akses tertinggal",
+    "story": "Email mantan staf sudah ditutup. Saat pemeriksaan, folder vendor masih dibagikan langsung ke akun lain yang dahulu ia gunakan.",
+    "rows": [
+     [
+      "Amankan",
+      "Cabut izin yang tak diperlukan sesuai prosedur dan catat waktu tindakan."
+     ],
+     [
+      "Periksa lingkup",
+      "Tinjau izin langsung, grup, tautan berbagi dan jejak akses bersama pemilik sistem."
+     ],
+     [
+      "Tindak lanjut",
+      "Jalankan proses penanganan insiden bila diperlukan dan perbarui daftar sistem untuk offboarding berikutnya."
+     ]
+    ],
+    "lesson": "Tutup temuan setelah pemilik sistem mengonfirmasi akses terkait tidak lagi berlaku. Simpan bukti sesuai kebijakan arsip."
+   }
+  ],
+  "insight": "Tambahkan satu kolom “bukti penyelesaian” di samping kotak centang, misalnya nomor tiket penutupan akses atau pengakuan penerimaan tugas."
+ },
+ "payroll": {
+  "ask": "Ke mana perginya selisih antara biaya perusahaan dan uang yang masuk rekening?",
+  "intro": [
+   "Mulailah dengan tiga pertanyaan. Berapa penghasilan sebelum potongan? Berapa yang ditransfer kepada pekerja? Berapa biaya yang ditanggung perusahaan? Ketiganya berbeda karena ada komponen yang dipotong dari penghasilan pekerja dan komponen tambahan yang ditanggung pemberi kerja.",
+   "Di latihan ini, bruto berarti penghasilan tunai sebelum potongan. Dasar penghitungan PPh 21 maupun iuran tiap program dapat berbeda. Ambil nilai potongan yang sudah diverifikasi oleh payroll. Semua angka di bawah hanya untuk belajar membaca aliran uang. Angka ini tidak menetapkan tarif atau hak pekerja."
+  ],
+  "cases": [
+   {
+    "title": "Baca slip gaji",
+    "story": "Rani menerima gaji tetap Rp6 juta dan tambahan Rp1 juta. Potongan pekerja Rp400 ribu. Perusahaan membayar iuran bagiannya sebesar Rp600 ribu.",
+    "rows": [
+     [
+      "Penghasilan bruto",
+      "Rp6 juta + Rp1 juta = Rp7 juta."
+     ],
+     [
+      "Masuk rekening",
+      "Rp7 juta − Rp400 ribu = Rp6,6 juta. Potongan pekerja sudah merupakan bagian dari bruto."
+     ],
+     [
+      "Beban perusahaan",
+      "Rp7 juta + Rp600 ribu = Rp7,6 juta. Selisih dengan transfer bersih adalah Rp1 juta."
+     ]
+    ],
+    "lesson": "Periksa selisih Rp1 juta itu dengan menjumlahkan Rp400 ribu potongan pekerja dan Rp600 ribu kontribusi perusahaan."
+   },
+   {
+    "title": "Iuran perusahaan naik",
+    "story": "Pada simulasi pembanding, hanya kontribusi perusahaan yang naik dari Rp600 ribu menjadi Rp900 ribu. Anggap komponen lain tidak berubah.",
+    "rows": [
+     [
+      "Slip pekerja",
+      "Bruto tetap Rp7 juta dan potongan tetap Rp400 ribu."
+     ],
+     [
+      "Transfer",
+      "Uang yang diterima masih Rp6,6 juta."
+     ],
+     [
+      "Anggaran HR",
+      "Beban menjadi Rp7,9 juta. Tambahan biaya Rp300 ribu per orang setara Rp3 juta untuk 10 orang dengan situasi identik."
+     ]
+    ],
+    "lesson": "Saat menjelaskan perubahan kepada Finance, tunjukkan pos kontribusi yang bergerak. Daftar transfer saja tidak akan memperlihatkan kenaikan tersebut."
+   }
+  ],
+  "insight": "Jika potongan pekerja sudah mengurangi uang yang ditransfer, jangan menambahkannya sekali lagi sebagai beban di atas gaji bruto.",
+  "preset": [
+   6,
+   1,
+   0.4,
+   0.9
+  ]
+ },
+ "cutoff": {
+  "ask": "Apa yang harus cocok sebelum daftar gaji disetujui?",
+  "intro": [
+   "Cut-off memberi tim batas waktu pengumpulan perubahan seperti mutasi, absensi, lembur, dan koreksi. Buat daftar perubahan dengan nama pengusul, tanggal efektif, bukti persetujuan, dan status pemrosesan. Untuk perubahan yang terlambat, catat kewajiban yang belum selesai dan tentukan mekanisme koreksi sesuai aturan pembayaran.",
+   "Pisahkan pemeriksaan iuran dari pemeriksaan pajak. Untuk BPJS, cek program, kepesertaan, dasar upah, batas yang relevan dan pembagian porsi. Untuk PPh 21 pegawai tetap, bedakan penghitungan masa biasa dengan masa pajak terakhir. Cek juga ketentuan khusus yang berlaku pada periode tersebut."
+  ],
+  "cases": [
+   {
+    "title": "Selisih transfer",
+    "story": "Total transfer bulan lalu Rp120 juta. Rekap perubahan bersih yang disetujui mencantumkan tambahan Rp4 juta dan pengurangan Rp1,5 juta. File bank menunjukkan Rp123 juta.",
+    "rows": [
+     [
+      "Bangun angka pembanding",
+      "Rp120 juta + Rp4 juta − Rp1,5 juta = Rp122,5 juta."
+     ],
+     [
+      "Cari selisih",
+      "File bank lebih besar Rp500 ribu. Cocokkan per ID dan komponen untuk mencari pembayaran ganda atau perubahan yang belum tercatat."
+     ],
+     [
+      "Verifikasi ulang",
+      "Setelah penyebab dikonfirmasi dan diperbaiki, cetak ulang rekap, minta pemeriksa kedua mencocokkan total, lalu dokumentasikan persetujuan."
+     ]
+    ],
+    "lesson": "Jangan memasukkan koreksi manual Rp500 ribu agar angka terlihat sama. Pastikan dulu siapa yang seharusnya menerima berapa."
+   },
+   {
+    "title": "Masa pajak terakhir",
+    "story": "Contoh sederhana untuk pegawai tetap yang bekerja sampai Desember. Pajak setahun telah dihitung dan diverifikasi sebesar Rp4,8 juta. Januari sampai November sudah dipotong Rp4,4 juta.",
+    "rows": [
+     [
+      "Masa biasa",
+      "Dalam mekanisme umum, potongan masa selain masa terakhir menggunakan tarif efektif bulanan yang sesuai dengan kategori dan bruto pajak."
+     ],
+     [
+      "Masa terakhir",
+      "Hitung selisih pajak terutang setahun dengan potongan sebelumnya. Rp4,8 juta − Rp4,4 juta = Rp400 ribu."
+     ],
+     [
+      "Dokumen",
+      "Cocokkan akumulasi dengan catatan pemotongan, bukti potong dan slip periode terakhir."
+     ]
+    ],
+    "lesson": "Jika seseorang berhenti sebelum Desember, identifikasi masa pajak terakhirnya lebih dahulu. Hindari menerapkan pola Desember secara otomatis ke setiap orang."
+   }
+  ],
+  "insight": "Pisahkan kolom nilai hasil hitung, nilai yang disetujui, serta nilai yang benar-benar dibayar. Dengan begitu kamu tahu di tahap mana selisih muncul."
+ },
+ "compa": {
+  "ask": "Apakah gaji di bawah midpoint selalu perlu dinaikkan?",
+  "intro": [
+   "Tentukan dulu bobot jabatan melalui ruang lingkup, tanggung jawab, kompleksitas keputusan dan kompetensi yang diperlukan. Jabatan yang setara kemudian dikelompokkan dalam grade. Perusahaan dapat menetapkan nilai minimum, titik tengah atau midpoint, dan maksimum untuk setiap grade.",
+   "Compa-ratio membantu memetakan posisi gaji dalam struktur tersebut. Bandingkan komponen yang sama, misalnya gaji pokok bulanan dengan midpoint gaji pokok bulanan. Analisis tunjangan, insentif dan manfaat bersama total imbalan secara terpisah. Periksa pula persyaratan pengupahan yang berlaku."
+  ],
+  "cases": [
+   {
+    "title": "Di bawah midpoint",
+    "story": "Gaji pokok seorang analis Rp7,2 juta. Midpoint grade yang telah divalidasi adalah Rp8 juta.",
+    "rows": [
+     [
+      "Hitung posisi",
+      "Rp7,2 juta ÷ Rp8 juta = 0,90 atau 90%."
+     ],
+     [
+      "Nilai selisih",
+      "Jarak ke midpoint Rp800 ribu. Angka itu setara 10% dari midpoint."
+     ],
+     [
+      "Periksa dasar kenaikan",
+      "Untuk mencapai Rp8 juta, kenaikan atas gaji sekarang adalah Rp800 ribu ÷ Rp7,2 juta = 11,11%."
+     ]
+    ],
+    "lesson": "Sebelum mengusulkan penyesuaian, lihat batas rentang, pengalaman relevan dan pola gaji rekan dengan tanggung jawab setara."
+   },
+   {
+    "title": "Grade berbeda",
+    "story": "Orang lain bergaji sama, tetapi memegang peran pada grade dengan midpoint Rp6 juta.",
+    "rows": [
+     [
+      "Hasil baru",
+      "Rp7,2 juta ÷ Rp6 juta = 120%."
+     ],
+     [
+      "Maknanya",
+      "Posisi gaji berada 20% di atas midpoint. Kamu masih perlu mengetahui batas maksimum rentangnya."
+     ],
+     [
+      "Pertanyaan lanjutan",
+      "Apakah grade masih sesuai, apakah tugas berkembang, dan apakah komponen yang dibandingkan identik?"
+     ]
+    ],
+    "lesson": "Perbedaan rasio dapat berasal dari perbedaan struktur peran. Rasio tinggi saja tidak membuktikan orang tersebut dibayar berlebihan."
+   }
+  ],
+  "insight": "Midpoint adalah titik referensi. Gunakan bukti jabatan dan kebijakan yang konsisten ketika menjelaskan keputusan kepada karyawan.",
+  "preset": [
+   7.2,
+   6
+  ]
+ },
+ "plan": {
+  "ask": "Bagaimana mengubah tumpukan pekerjaan menjadi kebutuhan orang?",
+  "intro": [
+   "Mulailah dari pekerjaan yang harus selesai dalam periode tertentu. Pecah menjadi jenis tugas dengan waktu pengerjaan yang cukup seragam. Untuk proses yang bervariasi, ukur beberapa hari normal dan sibuk. Jika satu kasus kompleks memakan empat kali waktu kasus biasa, hitung kedua kelompok secara terpisah.",
+   "Kapasitas produktif adalah waktu realistis yang tersedia untuk tugas tersebut sesudah memperhitungkan pekerjaan pendukung. FTE menyatakan beban setara tenaga penuh, sedangkan headcount menghitung orang. Kebutuhan 2,5 FTE bisa dipenuhi melalui beberapa susunan kerja sesuai kompetensi, jadwal dan ketentuan kerja."
+  ],
+  "cases": [
+   {
+    "title": "Proses manual",
+    "story": "Tim memeriksa 900 pesanan per bulan. Satu pesanan perlu 20 menit. Tiap FTE punya 120 jam produktif, sementara tim saat ini menyediakan 2 FTE.",
+    "rows": [
+     [
+      "Ubah satuan",
+      "900 × 20 = 18.000 menit. Bagi 60 untuk memperoleh 300 jam."
+     ],
+     [
+      "Kebutuhan",
+      "300 jam ÷ 120 = 2,5 FTE. Dua FTE saat ini menyediakan 240 jam."
+     ],
+     [
+      "Selisih",
+      "Ada kekurangan 60 jam atau 0,5 FTE. Catat kapan kekurangan itu terjadi."
+     ]
+    ],
+    "lesson": "Bawa beberapa opsi ke manajer, misalnya membagi sebagian tugas ke staf terlatih atau mengurangi waktu input berulang. Hitung biaya dan risiko masing-masing."
+   },
+   {
+    "title": "Formulir diperbaiki",
+    "story": "Setelah formulir terisi otomatis, waktu rata-rata per pesanan turun menjadi 16 menit. Volume dan kapasitas tim tetap.",
+    "rows": [
+     [
+      "Waktu baru",
+      "900 × 16 ÷ 60 = 240 jam."
+     ],
+     [
+      "Kebutuhan baru",
+      "240 ÷ 120 = 2 FTE."
+     ],
+     [
+      "Jam yang tersedia kembali",
+      "Penghematan empat menit per transaksi menghasilkan 60 jam per bulan, tepat sebesar kekurangan semula."
+     ]
+    ],
+    "lesson": "Kapasitas bulanan sekarang cukup pada kondisi rata-rata. Uji jam sibuk, tingkat kesalahan dan cakupan saat ada staf cuti sebelum menutup kebutuhan tambahan."
+   }
+  ],
+  "insight": "Kalau waktu rata-rata sudah mencakup pengerjaan ulang, jangan menambahkan lagi seluruh durasi rework sebagai beban terpisah.",
+  "preset": [
+   900,
+   16,
+   120,
+   2
+  ]
+ },
+ "turn": {
+  "ask": "Mengapa turnover ditambah retention bisa lebih dari 100%?",
+  "intro": [
+   "Turnover menghitung arus orang yang meninggalkan organisasi selama suatu periode. Retention mengikuti kelompok yang sudah ada pada awal periode. Bayangkan memotret tim pada 1 Januari dan memeriksa siapa saja di foto itu yang masih bekerja pada 31 Desember. Karyawan yang masuk setelah foto diambil tidak menjadi anggota kelompok awal.",
+   "Gunakan definisi keluar yang konsisten. Mutasi ke divisi lain dapat menjadi kehilangan di tingkat divisi meski orang tersebut tetap bekerja untuk perusahaan. Latihan ini memakai rata-rata sederhana HC awal dan akhir. Jika jumlah orang berubah tajam secara musiman, rata-rata bulanan bisa memberi gambaran yang lebih baik."
+  ],
+  "cases": [
+   {
+    "title": "Empat orang baru keluar",
+    "story": "Ada 100 orang pada awal periode. Dua puluh orang masuk. Delapan dari kelompok awal keluar, disusul empat orang yang baru bergabung.",
+    "rows": [
+     [
+      "Rekonsiliasi",
+      "HC akhir = 100 + 20 − 8 − 4 = 108. Rata-rata HC = (100 + 108) ÷ 2 = 104."
+     ],
+     [
+      "Turnover",
+      "Total keluar 12 orang. Jadi 12 ÷ 104 = 11,54%."
+     ],
+     [
+      "Retention",
+      "Dari 100 orang awal, 92 tetap bekerja. Retention = 92%. Orang baru yang keluar tidak masuk penghitungan ini."
+     ]
+    ],
+    "lesson": "Jika empat pendatang keluar pada masa awal, periksa kecocokan ekspektasi, isi pekerjaan dan dukungan onboarding."
+   },
+   {
+    "title": "Semua orang baru bertahan",
+    "story": "Sekarang anggap seluruh pendatang bertahan. Dari kelompok awal tetap ada delapan orang yang keluar.",
+    "rows": [
+     [
+      "Jumlah orang",
+      "HC akhir menjadi 112 dan rata-rata HC menjadi 106."
+     ],
+     [
+      "Turnover",
+      "8 ÷ 106 = 7,55%. Pembilang dan penyebut sama-sama berubah."
+     ],
+     [
+      "Retention",
+      "Kelompok awal tetap menyisakan 92 dari 100 orang. Hasilnya masih 92%."
+     ]
+    ],
+    "lesson": "Perbaikan retensi orang baru terlihat pada turnover keseluruhan. Untuk menilai pengalaman pendatang secara khusus, ikuti kelompok rekrutmen dengan durasi pengamatan setara."
+   }
+  ],
+  "insight": "Bandingkan bulan dengan bulan dan tahun dengan tahun. Hindari langsung membandingkan turnover satu bulan dengan target setahun.",
+  "preset": [
+   100,
+   20,
+   8,
+   0
+  ]
+ },
+ "performance": {
+  "ask": "Bagaimana bobot KPI mengubah penilaian yang sama?",
+  "intro": [
+   "KPI adalah ukuran yang dipilih karena memberi informasi penting tentang hasil kerja. Sebelum memberi skor, jelaskan definisi, sumber data, target, arah yang dianggap baik, serta hal yang bisa dikendalikan pekerja. Bobot menunjukkan seberapa besar tiap ukuran memengaruhi skor akhir.",
+   "Simulator memakai persentase pencapaian target. Misalnya target volume 200 dan realisasi 210 menghasilkan capaian 105%. Angka capaian kualitas 95% bisa berarti 95% dari target kualitas. Periksa definisinya sebelum mengartikannya sebagai persentase produk yang lolos inspeksi."
+  ],
+  "cases": [
+   {
+    "title": "Kualitas lebih penting",
+    "story": "Dua KPI memiliki capaian 95% untuk kualitas dan 105% untuk volume. Pekerjaan memerlukan pemeriksaan teliti sehingga bobot kualitas disetujui sebesar 60%.",
+    "rows": [
+     [
+      "Kualitas",
+      "95 × 60% = 57 poin."
+     ],
+     [
+      "Volume",
+      "Sisa bobot 40%. Maka 105 × 40% = 42 poin."
+     ],
+     [
+      "Hasil",
+      "57 + 42 = 99 poin atau 99% dari target gabungan."
+     ]
+    ],
+    "lesson": "Diskusikan sumber kesalahan kualitas dan ketersediaan waktu pemeriksaan. Angka akhir saja belum memberi arahan perbaikan."
+   },
+   {
+    "title": "Volume lebih penting",
+    "story": "Untuk melihat dampak desain sistem, gunakan capaian yang sama pada peran lain dengan bobot kualitas 30%. Ini simulasi perencanaan sebelum periode berjalan.",
+    "rows": [
+     [
+      "Kualitas",
+      "95 × 30% = 28,5 poin."
+     ],
+     [
+      "Volume",
+      "105 × 70% = 73,5 poin."
+     ],
+     [
+      "Hasil",
+      "Skor menjadi 102%. Perubahan tiga poin muncul hanya karena bobot."
+     ]
+    ],
+    "lesson": "Sepakati bobot sebelum pekerjaan dinilai. Jika ada ketentuan keselamatan kritis, putuskan bagaimana pelanggaran ditangani secara terpisah dari perataan skor."
+   }
+  ],
+  "insight": "Untuk KPI seperti durasi layanan atau jumlah kesalahan, arah yang lebih baik biasanya turun. Rumus capaian aktual dibagi target perlu ditinjau untuk ukuran semacam ini.",
+  "preset": [
+   95,
+   105,
+   30
+  ]
+ },
+ "learn": {
+  "ask": "Berapa bagian penghematan yang benar-benar berasal dari pelatihan?",
+  "intro": [
+   "Pelatihan ditujukan untuk mengubah kemampuan atau perilaku tertentu. Sebelum kelas, tentukan tugas yang ingin diperbaiki dan ukur kondisi awalnya. Nilai pemahaman setelah latihan, amati penerapan di tempat kerja, lalu ukur dampak operasional seperti berkurangnya jam koreksi.",
+   "Untuk menerjemahkan dampak ke rupiah, tuliskan cara menilai jam atau kesalahan yang dihemat. Waktu yang menjadi tersedia kembali bernilai bagi operasi, tetapi baru menjadi penghematan kas bila pengeluaran nyata ikut berkurang. Pisahkan pengaruh perubahan sistem, komposisi tim dan volume pesanan."
+  ],
+  "cases": [
+   {
+    "title": "Kontribusi 60%",
+    "story": "Setelah kelas dan pembaruan aplikasi, biaya koreksi turun Rp20 juta dalam satu semester. Total biaya pelatihan Rp10 juta termasuk waktu peserta. Analisis awal mengaitkan 60% manfaat dengan kelas.",
+    "rows": [
+     [
+      "Manfaat terkait",
+      "Rp20 juta × 60% = Rp12 juta."
+     ],
+     [
+      "Manfaat bersih",
+      "Rp12 juta − Rp10 juta = Rp2 juta."
+     ],
+     [
+      "ROI",
+      "Rp2 juta ÷ Rp10 juta = 20% selama semester yang dinilai."
+     ]
+    ],
+    "lesson": "Jelaskan dasar 60% itu. Misalnya, bandingkan perubahan dengan tim serupa yang mendapat aplikasi baru pada waktu yang sama tetapi belum ikut kelas."
+   },
+   {
+    "title": "Kontribusi 30%",
+    "story": "Data pembanding menunjukkan aplikasi mungkin berperan lebih besar. Tim memakai asumsi konservatif 30% untuk kontribusi pelatihan.",
+    "rows": [
+     [
+      "Manfaat terkait",
+      "Rp20 juta × 30% = Rp6 juta."
+     ],
+     [
+      "Manfaat bersih",
+      "Rp6 juta − Rp10 juta = minus Rp4 juta."
+     ],
+     [
+      "ROI",
+      "Minus Rp4 juta ÷ Rp10 juta = −40%. Titik impasnya ada pada atribusi 50%."
+     ]
+    ],
+    "lesson": "Keputusan bisnis sensitif terhadap asumsi atribusi. Tampilkan kedua skenario bersama bukti perilaku yang berubah sebelum memperluas program."
+   }
+  ],
+  "insight": "Untuk pelatihan wajib atau keselamatan, nilai juga kepatuhan dan berkurangnya paparan bahaya. ROI finansial hanya satu sudut pandang.",
+  "preset": [
+   20,
+   30,
+   10
+  ]
+ },
+ "od": {
+  "ask": "Kapan masalah kinerja berasal dari desain organisasi?",
+  "intro": [
+   "Organization development melihat hubungan antara struktur, alur keputusan, perilaku dan kemampuan tim. Jika hasil memburuk pada banyak orang sekaligus, petakan perubahan sistem kerja sebelum menyimpulkan kebutuhan pelatihan individual. Survei engagement dapat menunjukkan bagian pengalaman kerja yang perlu ditelusuri.",
+   "Mulai dari gejala yang terukur, susun dua kemungkinan penyebab, lalu pilih data yang bisa membedakannya. Uji perubahan kecil dan tetapkan cara mengevaluasinya. Gabungkan waktu proses dengan suara pekerja agar keputusan yang mempercepat satu unit tidak memindahkan beban ke unit lain."
+  ],
+  "cases": [
+   {
+    "title": "Atasan kewalahan",
+    "story": "Tim bertambah dari 6 menjadi 12 orang dengan satu supervisor. Setiap anggota membutuhkan 30 menit per minggu untuk membahas pekerjaan.",
+    "rows": [
+     [
+      "Hitung beban",
+      "Kebutuhan percakapan individual naik dari 3 menjadi 6 jam per minggu, di luar rapat dan eskalasi."
+     ],
+     [
+      "Cari dampak",
+      "Periksa frekuensi pertemuan yang tertunda dan lama menunggu persetujuan. Bandingkan dengan komentar survei tentang dukungan atasan."
+     ],
+     [
+      "Uji perubahan",
+      "Delegasikan keputusan rutin dengan batas wewenang jelas, lalu pantau waktu tunggu dan kesalahan selama empat minggu."
+     ]
+    ],
+    "lesson": "Kalau waktu tunggu turun dan mutu terjaga, perluas pendelegasian secara bertahap. Jumlah bawahan ideal bergantung pada kompleksitas pekerjaan."
+   },
+   {
+    "title": "Satu ahli kunci",
+    "story": "Di tim lain, pekerjaan menumpuk hanya saat seorang analis tertentu cuti. Ia satu-satunya orang yang memahami rekonsiliasi akhir bulan.",
+    "rows": [
+     [
+      "Kenali risiko",
+      "Buat peta tugas kritis dan siapa yang bisa menyelesaikannya tanpa pendamping."
+     ],
+     [
+      "Bangun pengganti",
+      "Latih seorang rekan memakai transaksi contoh, dokumentasikan pengecualian dan atur akses sesuai perannya."
+     ],
+     [
+      "Uji kesiapan",
+      "Minta rekan melakukan satu siklus dengan pengawasan dan bandingkan hasil terhadap standar."
+     ]
+    ],
+    "lesson": "Daftar calon penerus baru berguna jika kesiapan mereka bisa dibuktikan lewat hasil kerja dan rencana pengembangan."
+   }
+  ],
+  "insight": "Jangan mengumumkan potongan komentar survei yang membuat penulisnya mudah dikenali. Bagikan pola, tindakan yang disepakati dan hasil evaluasinya."
+ },
+ "profit": {
+  "ask": "Kalau penjualan Rp1 miliar, berapa yang akhirnya menjadi laba?",
+  "intro": [
+   "Baca laporan laba rugi dari atas ke bawah. Mulai dari penjualan bersih setelah retur dan potongan penjualan. Kurangi harga pokok barang yang sudah terjual untuk memperoleh laba kotor. Barang jadi yang masih tersimpan di gudang belum seluruhnya menjadi HPP periode itu.",
+   "Selanjutnya kurangi beban operasional seperti pemasaran dan administrasi. Pada model sederhana ini, kurangi lagi bunga dan beban pajak untuk memperoleh laba bersih. Setiap margin membagi satu lapis laba dengan omzet yang sama. Dengan begitu, kamu bisa melihat di lapisan mana kenaikan biaya mulai terasa."
+  ],
+  "cases": [
+   {
+    "title": "Biaya awal",
+    "story": "Sebuah pabrik mencatat omzet bersih Rp1.000 juta. HPP Rp600 juta, beban operasional Rp250 juta, bunga dan pajak total Rp50 juta.",
+    "rows": [
+     [
+      "Laba kotor",
+      "Rp1.000 juta − Rp600 juta = Rp400 juta. GPM 40% berarti tiap Rp100 penjualan menyisakan Rp40 sebelum beban berikutnya."
+     ],
+     [
+      "Laba operasi",
+      "Rp400 juta − Rp250 juta = Rp150 juta. OPM sebesar 15%."
+     ],
+     [
+      "Laba bersih",
+      "Rp150 juta − Rp50 juta = Rp100 juta. NPM sebesar 10%."
+     ]
+    ],
+    "lesson": "Telusuri komponen biaya di masing-masing lapisan. Jika sebagian gaji operator sudah berada di HPP, pastikan gaji itu tidak dihitung lagi di OPEX."
+   },
+   {
+    "title": "Bahan baku naik",
+    "story": "Harga bahan baku mendorong HPP menjadi Rp700 juta. Untuk melihat efek satu perubahan, tahan penjualan dan semua beban lain termasuk pajak pada angka semula.",
+    "rows": [
+     [
+      "Laba kotor",
+      "Turun menjadi Rp300 juta atau 30% omzet."
+     ],
+     [
+      "Laba operasi",
+      "Tersisa Rp50 juta atau 5% omzet."
+     ],
+     [
+      "Laba bersih",
+      "Rp50 juta − Rp50 juta = nol. Dalam kondisi nyata, beban pajak juga dapat berubah."
+     ]
+    ],
+    "lesson": "Pada simulasi ini seluruh laba habis akibat perubahan HPP. Langkah awalnya meninjau harga beli, pemakaian bahan dan komposisi produk terjual."
+   }
+  ],
+  "insight": "Laba kotor dibagi omzet disebut margin kotor. Jika kamu membaginya dengan HPP, yang dihitung adalah markup. Dua persentase itu menjawab pertanyaan berbeda.",
+  "preset": [
+   1000,
+   700,
+   250,
+   50
+  ]
+ },
+ "return": {
+  "ask": "Bagaimana memilih ROI, ROA, atau ROE untuk rapat?",
+  "intro": [
+   "ROI cocok untuk mengevaluasi satu penggunaan dana, misalnya membeli sistem absensi. Masukkan biaya implementasi dan manfaat selama periode analisis yang sama. ROA melihat laba yang dihasilkan oleh seluruh aset perusahaan. ROE melihat laba relatif terhadap modal pemilik. Keduanya memakai laba perusahaan secara keseluruhan.",
+   "Untuk menghitung rata-rata aset atau ekuitas secara sederhana, jumlahkan nilai awal dan akhir periode lalu bagi dua. Jika ada perubahan besar di tengah tahun, gunakan data yang lebih sering. Pastikan saat membandingkan hasil kamu memahami berapa banyak aset yang dibiayai oleh utang."
+  ],
+  "cases": [
+   {
+    "title": "Perusahaan awal",
+    "story": "Selama setahun, proyek aplikasi senilai Rp100 juta memberi manfaat terukur Rp140 juta. Perusahaan memperoleh laba bersih Rp80 juta, rata-rata aset Rp800 juta dan rata-rata ekuitas Rp400 juta.",
+    "rows": [
+     [
+      "ROI proyek",
+      "Manfaat bersih Rp40 juta dibagi biaya Rp100 juta menghasilkan 40%."
+     ],
+     [
+      "ROA perusahaan",
+      "Rp80 juta ÷ Rp800 juta = 10%. Tiap Rp100 aset menghasilkan Rp10 laba selama periode itu."
+     ],
+     [
+      "ROE pemilik",
+      "Rp80 juta ÷ Rp400 juta = 20%."
+     ]
+    ],
+    "lesson": "ROI proyek tidak bisa dijumlahkan dengan ROA. Cakupan manfaat dan modal yang dibandingkan berbeda."
+   },
+   {
+    "title": "Ekuitas lebih kecil",
+    "story": "Perusahaan pembanding punya laba dan aset yang sama, tetapi ekuitasnya hanya Rp200 juta. Asumsikan proyeknya identik.",
+    "rows": [
+     [
+      "ROI",
+      "Ekonomi proyek sama, sehingga ROI tetap 40%."
+     ],
+     [
+      "ROA",
+      "Laba dan total aset tetap. ROA masih 10%."
+     ],
+     [
+      "ROE",
+      "Rp80 juta ÷ Rp200 juta = 40%. Ekuitas yang lebih kecil membuat rasio dua kali lebih besar."
+     ]
+    ],
+    "lesson": "Periksa komposisi kewajiban dan beban pendanaan sebelum menyimpulkan perusahaan kedua beroperasi lebih baik."
+   }
+  ],
+  "insight": "Sebutkan jangka waktu hasil. ROI 40% dalam tiga tahun tidak bisa dibandingkan begitu saja dengan 40% dalam satu tahun.",
+  "preset": [
+   140,
+   100,
+   80,
+   800,
+   200
+  ]
+ },
+ "cash": {
+  "ask": "Mengapa bisnis yang mencetak laba masih bisa kesulitan membayar gaji?",
+  "intro": [
+   "Penjualan dan penerimaan uang bisa terjadi pada hari berbeda. Dalam pembukuan akrual, jasa yang memenuhi kriteria pengakuan pendapatan bisa sudah tercatat meskipun klien baru membayar 30 hari kemudian. Tagihannya muncul sebagai piutang. Gaji dan sewa, di sisi lain, harus dibayar pada tanggal yang sudah ditentukan.",
+   "Untuk membuat proyeksi kas, mulai dari uang yang bisa dipakai, masukkan penerimaan pada perkiraan tanggal cair, lalu kurangi pengeluaran saat jatuh tempo. Ulangi per minggu atau per hari jika kas ketat. Runway adalah perkiraan berapa lama saldo awal bisa bertahan bila pola penggunaan kas terus berulang."
+  ],
+  "cases": [
+   {
+    "title": "Penerimaan terlambat",
+    "story": "Agensi memiliki kas awal Rp60 juta. Per bulan, Rp35 juta benar-benar diterima dan Rp45 juta harus dibayarkan.",
+    "rows": [
+     [
+      "Arus bersih",
+      "Rp35 juta − Rp45 juta = minus Rp10 juta. Net burn rate sebesar Rp10 juta per bulan."
+     ],
+     [
+      "Saldo akhir",
+      "Bulan pertama berakhir dengan Rp50 juta. Bulan kedua akan tersisa Rp40 juta jika polanya sama."
+     ],
+     [
+      "Runway",
+      "Dari awal bulan pertama, Rp60 juta ÷ Rp10 juta = 6 bulan. Setelah satu bulan berlalu, tersisa sekitar 5 bulan."
+     ]
+    ],
+    "lesson": "Daftar invoice yang menunggu pembayaran boleh masuk proyeksi, tetapi jangan memasukkannya dua kali sebagai saldo awal dan penerimaan mendatang."
+   },
+   {
+    "title": "Tagihan cair",
+    "story": "Satu klien melunasi tambahan Rp20 juta. Kas masuk bulan itu menjadi Rp55 juta, sementara kas keluar tetap Rp45 juta.",
+    "rows": [
+     [
+      "Arus bersih",
+      "Rp55 juta − Rp45 juta = plus Rp10 juta."
+     ],
+     [
+      "Saldo akhir",
+      "Rp60 juta + Rp10 juta = Rp70 juta."
+     ],
+     [
+      "Keterulangan",
+      "Jika tambahan berasal dari tunggakan lama, penerimaan serupa belum tentu terjadi bulan depan."
+     ]
+    ],
+    "lesson": "Simulator tidak menghitung bulan sampai kas habis ketika arus bulanan positif. Buat skenario lain jika pelunasan hanya terjadi sekali."
+   }
+  ],
+  "insight": "Perusahaan bisa menutup bulan dengan kas positif dan tetap kekurangan pada tanggal gajian. Urutan tanggal penerimaan dan pembayaran sangat menentukan.",
+  "preset": [
+   60,
+   55,
+   45
+  ]
+ },
+ "liquid": {
+  "ask": "Apakah stok yang besar menjamin perusahaan mampu melunasi tagihan?",
+  "intro": [
+   "Bayangkan semua kewajiban lancar sebagai daftar pembayaran jangka pendek. Sebagian aset lancar berbentuk uang, sebagian harus ditagih dari pelanggan, dan sebagian lagi harus dijual dulu. Modal kerja menunjukkan selisih nominalnya. Current ratio dan quick ratio memperlihatkan seberapa bergantung cakupan utang pada aset yang belum cepat cair.",
+   "Dalam simulasi ini, aset cepat cair meliputi kas, investasi likuid dan piutang bersih yang layak ditagih. Persediaan dan aset lancar lain dikelompokkan terpisah. Untuk membaca hasil, tanyakan juga kapan tiap tagihan jatuh tempo dan seberapa pasti piutang akan cair."
+  ],
+  "cases": [
+   {
+    "title": "Komposisi awal",
+    "story": "Distributor mempunyai kas dan piutang bersih Rp80 juta, persediaan serta aset lancar lain Rp70 juta, dan kewajiban lancar Rp100 juta.",
+    "rows": [
+     [
+      "Modal kerja",
+      "Aset lancar Rp150 juta dikurangi utang lancar Rp100 juta menyisakan Rp50 juta."
+     ],
+     [
+      "Current ratio",
+      "Rp150 juta ÷ Rp100 juta = 1,5 kali."
+     ],
+     [
+      "Quick ratio",
+      "Rp80 juta ÷ Rp100 juta = 0,8 kali. Jika seluruh kewajiban harus dibayar sekaligus, ada selisih Rp20 juta terhadap aset cepat cair."
+     ]
+    ],
+    "lesson": "Selisih itu alasan untuk memeriksa jadwal kas. Dalam praktiknya utang bisa jatuh tempo pada beberapa tanggal berbeda."
+   },
+   {
+    "title": "Stok makin besar",
+    "story": "Sebagai pembanding, distributor kedua memegang persediaan dan aset lancar lain Rp170 juta. Aset cepat cair dan utang lancarnya sama.",
+    "rows": [
+     [
+      "Modal kerja",
+      "Rp80 juta + Rp170 juta − Rp100 juta = Rp150 juta."
+     ],
+     [
+      "Current ratio",
+      "Naik menjadi 2,5 kali karena total aset lancar lebih besar."
+     ],
+     [
+      "Quick ratio",
+      "Tetap 0,8 kali. Tambahan stok belum berubah menjadi uang."
+     ]
+    ],
+    "lesson": "Periksa umur persediaan, barang yang lambat terjual dan tanggal penagihan. Rasio yang lebih besar belum tentu memberi ruang kas tambahan hari ini."
+   }
+  ],
+  "insight": "Bandingkan dengan riwayat perusahaan dan siklus bisnisnya. Toko tunai dan pemasok dengan termin 90 hari memiliki kebutuhan kas yang berbeda.",
+  "preset": [
+   80,
+   170,
+   100
+  ]
+ },
+ "cycle": {
+  "ask": "Berapa hari uang perusahaan tertahan dalam satu putaran usaha?",
+  "intro": [
+   "Ikuti perjalanan satu pesanan. Persediaan masuk ke gudang, kemudian dijual. Jika penjualan dilakukan secara kredit, uangnya masih menjadi piutang sampai pelanggan membayar. Pemasok mungkin memberi waktu sebelum meminta pelunasan. Waktu yang diberikan pemasok mengurangi durasi perusahaan perlu mendanai siklus itu sendiri.",
+   "Gunakan periode dan jumlah hari yang konsisten. DIO membandingkan persediaan rata-rata dengan HPP, DSO membandingkan piutang dagang rata-rata dengan penjualan kredit, sedangkan DPO membandingkan utang dagang rata-rata dengan pembelian kredit. Kalikan setiap rasio dengan jumlah hari periode untuk mendapat satuan hari."
+  ],
+  "cases": [
+   {
+    "title": "Pelanggan membayar lambat",
+    "story": "Secara rata-rata, barang berada di gudang 25 hari. Pelanggan membayar 40 hari setelah pembelian. Pemasok dibayar 30 hari setelah barang diterima.",
+    "rows": [
+     [
+      "Hari ke-25",
+      "Barang terjual dan berubah menjadi piutang."
+     ],
+     [
+      "Hari ke-30",
+      "Perusahaan membayar pemasok. Dari sini ada kebutuhan pendanaan sampai pelanggan membayar."
+     ],
+     [
+      "Hari ke-65",
+      "Uang pelanggan diterima. Selisih 65 − 30 = 35 hari adalah CCC ilustratif."
+     ]
+    ],
+    "lesson": "Persediaan dan penagihan memperpanjang siklus, sementara termin pemasok memendekkannya. Garis waktu tersebut menyederhanakan banyak transaksi menjadi satu alur rata-rata."
+   },
+   {
+    "title": "Tagihan lebih cepat",
+    "story": "Tim memperbaiki kelengkapan invoice sehingga DSO turun dari 40 menjadi 30 hari. Umur persediaan dan pembayaran pemasok tetap.",
+    "rows": [
+     [
+      "Kas masuk",
+      "Rata-rata penerimaan bergeser ke hari ke-55."
+     ],
+     [
+      "Siklus baru",
+      "25 + 30 − 30 = 25 hari."
+     ],
+     [
+      "Pengaruh",
+      "Kebutuhan untuk menjembatani pembayaran menjadi 10 hari lebih singkat."
+     ]
+    ],
+    "lesson": "Perbaikan penagihan dapat membantu kas tanpa menambah penjualan. Telusuri apakah percepatan datang dari proses invoice yang lebih baik atau diskon yang mengurangi margin."
+   }
+  ],
+  "insight": "Jangan memperlambat pembayaran pemasok secara sepihak hanya demi memperkecil CCC. Evaluasi termin yang disepakati dan kesinambungan pasokan.",
+  "preset": [
+   25,
+   30,
+   30
+  ]
+ },
+ "bep": {
+  "ask": "Berapa kandidat yang harus mulai kerja agar jasa rekrutmen impas?",
+  "intro": [
+   "Pisahkan biaya yang tetap muncul saat belum ada penempatan dari biaya yang bertambah setiap kali satu kandidat berhasil ditempatkan. Dalam contoh Work! yang disederhanakan, anggap langganan sistem dan administrasi tetap dibayar setiap bulan. Biaya asesmen dialokasikan per penempatan berhasil.",
+   "Setiap fee dipakai untuk menutup biaya variabelnya lebih dulu. Sisa per penempatan disebut margin kontribusi. Kontribusi dari semua penempatan menutup biaya tetap. Ketika garis omzet dan biaya total berpotongan, laba sama dengan nol. Di atas titik itu, tambahan kontribusi mulai menghasilkan laba selama struktur biaya tidak berubah."
+  ],
+  "cases": [
+   {
+    "title": "Fee Rp500 ribu",
+    "story": "Anggap biaya tetap Rp2 juta per bulan. Setiap kandidat yang mulai bekerja menghasilkan fee Rp500 ribu dan menimbulkan biaya variabel Rp100 ribu.",
+    "rows": [
+     [
+      "Kontribusi per orang",
+      "Rp500 ribu − Rp100 ribu = Rp400 ribu."
+     ],
+     [
+      "Titik impas",
+      "Rp2 juta ÷ Rp400 ribu = 5 penempatan. Omzet pada titik ini Rp2,5 juta."
+     ],
+     [
+      "Cek silang",
+      "Lima hire menghasilkan biaya variabel Rp500 ribu. Ditambah Rp2 juta biaya tetap, total biaya sama dengan omzet."
+     ]
+    ],
+    "lesson": "Pada enam hire, laba contoh menjadi Rp400 ribu. Periksa kapan invoice dilunasi sebelum memakai laba itu untuk merencanakan kas."
+   },
+   {
+    "title": "Fee didiskon",
+    "story": "Klien meminta diskon sehingga fee menjadi Rp400 ribu. Biaya per penempatan tetap Rp100 ribu. Tim masih menargetkan lima hire.",
+    "rows": [
+     [
+      "Kontribusi baru",
+      "Setiap orang kini menyumbang Rp300 ribu untuk menutup biaya tetap."
+     ],
+     [
+      "BEP baru",
+      "Rp2 juta ÷ Rp300 ribu = 6,67. Karena penempatan harus utuh, minimal tujuh hire."
+     ],
+     [
+      "Dampak pada lima hire",
+      "5 × Rp300 ribu − Rp2 juta = rugi Rp500 ribu. Tujuh hire justru menyisakan Rp100 ribu."
+     ]
+    ],
+    "lesson": "Sebelum menerima diskon, periksa apakah tim mampu menangani dua penempatan tambahan dan apakah kebutuhan pasar mendukungnya."
+   }
+  ],
+  "insight": "Masukkan nilai waktu kerja pendiri dalam analisis harga. Biaya yang belum dibayarkan secara tunai tetap relevan saat menilai apakah usaha layak dijalankan.",
+  "preset": [
+   2000,
+   400,
+   100,
+   5
+  ]
+ },
+ "budget": {
+  "ask": "Kalau biaya melebihi anggaran, apakah tim pasti boros?",
+  "intro": [
+   "Budget menyatakan angka yang disepakati saat rencana dibuat. Actual menunjukkan realisasi. Variance mengukur selisih keduanya. Pada pos biaya, angka positif berarti pengeluaran melebihi rencana. Untuk mengetahui penyebabnya, pisahkan perubahan jumlah pekerjaan dari perubahan biaya tiap unit.",
+   "Gunakan satu jenis keluaran dan standar mutu yang sebanding. Jika tingkat kompleksitas berubah, kelompokkan tugas lebih dulu. Untuk analisis yang lebih teliti, susun anggaran fleksibel dengan mempertahankan biaya tetap dan menghitung ulang biaya variabel sesuai volume aktual."
+  ],
+  "cases": [
+   {
+    "title": "Output naik",
+    "story": "Biaya dianggarkan Rp100 juta untuk 500 unit. Realisasi Rp115 juta menghasilkan 600 unit dengan kualitas sebanding.",
+    "rows": [
+     [
+      "Selisih nominal",
+      "Rp115 juta − Rp100 juta = Rp15 juta di atas anggaran, atau 15%."
+     ],
+     [
+      "Biaya rencana",
+      "Rp100 juta ÷ 500 = Rp200 ribu per unit."
+     ],
+     [
+      "Biaya aktual",
+      "Rp115 juta ÷ 600 ≈ Rp191.667 per unit. Biaya per unit turun sekitar 4,17%."
+     ]
+    ],
+    "lesson": "Total pengeluaran memang naik, namun volumenya naik lebih cepat. Periksa apakah turunnya biaya per unit berasal dari pembagian biaya tetap ke lebih banyak unit."
+   },
+   {
+    "title": "Output tetap",
+    "story": "Gunakan pengeluaran yang sama Rp115 juta, tetapi jumlah unit yang selesai ternyata hanya 500.",
+    "rows": [
+     [
+      "Selisih anggaran",
+      "Masih 15% di atas rencana."
+     ],
+     [
+      "Biaya aktual",
+      "Rp115 juta ÷ 500 = Rp230 ribu per unit."
+     ],
+     [
+      "Selisih unit",
+      "Setiap unit kini memerlukan tambahan Rp30 ribu, naik 15% dari rencana."
+     ]
+    ],
+    "lesson": "Telusuri harga input, jam kerja, tingkat cacat dan biaya tidak rutin. Kelompokkan penyebab sebelum merevisi forecast."
+   }
+  ],
+  "insight": "Pertanyaan pertama ketika membahas pembengkakan anggaran adalah berapa banyak pekerjaan yang benar-benar diselesaikan dengan uang tersebut.",
+  "preset": [
+   100,
+   115,
+   500,
+   500
+  ]
+ },
+ "growth": {
+  "ask": "Mengapa pertumbuhan 44% selama dua tahun tidak sama dengan 22% setahun?",
+  "intro": [
+   "Pertumbuhan membandingkan selisih dengan nilai awal. Untuk usaha musiman, bandingkan bulan yang sama antar tahun agar lonjakan tahunan tidak keliru dibaca sebagai tren baru. Jika memakai angka YTD, samakan tanggal akhir periode pembanding.",
+   "CAGR mencari satu laju pertumbuhan tetap yang, jika diterapkan berulang kali, mengubah nilai awal menjadi nilai akhir. Setiap tahun pertumbuhan berikutnya dihitung dari nilai yang sudah tumbuh. Jumlah tahun adalah banyaknya selang waktu, sehingga dari akhir 2024 ke akhir 2026 ada dua selang."
+  ],
+  "cases": [
+   {
+    "title": "Dua tahun",
+    "story": "Omzet tahunan sebuah usaha meningkat dari Rp100 juta menjadi Rp144 juta dalam dua tahun.",
+    "rows": [
+     [
+      "Kenaikan total",
+      "(144 − 100) ÷ 100 = 44%."
+     ],
+     [
+      "Cari faktor tahunan",
+      "Akar kuadrat 1,44 adalah 1,20. Kurangi 1 untuk memperoleh pertumbuhan 20% per tahun."
+     ],
+     [
+      "Buktikan",
+      "Rp100 juta × 1,20 = Rp120 juta. Tahun berikutnya Rp120 juta × 1,20 = Rp144 juta."
+     ]
+    ],
+    "lesson": "Jika memakai 22% setiap tahun, hasil akhirnya Rp148,84 juta. Membagi pertumbuhan total secara rata mengabaikan efek majemuk."
+   },
+   {
+    "title": "Empat tahun",
+    "story": "Usaha kedua memerlukan empat tahun untuk naik dari Rp100 juta ke Rp144 juta.",
+    "rows": [
+     [
+      "Titik awal dan akhir",
+      "Pertumbuhan total tetap 44%."
+     ],
+     [
+      "CAGR",
+      "Akar pangkat empat dari 1,44 dikurangi 1 menghasilkan sekitar 9,54% per tahun."
+     ],
+     [
+      "Bandingkan",
+      "Nilai akhir sama, namun pencapaian yang lebih lambat menghasilkan laju tahunan ekuivalen lebih rendah."
+     ]
+    ],
+    "lesson": "Periksa angka per tahun. Dua perusahaan dengan CAGR yang sama bisa memiliki kebutuhan kas yang berbeda jika salah satunya pernah mengalami penurunan tajam."
+   }
+  ],
+  "insight": "Ketika omzet awal nol, tampilkan nilai perubahan rupiah dan periode mulai berjualan. Persentase pertumbuhan dari basis nol tidak terdefinisi.",
+  "preset": [
+   100,
+   144,
+   4
+  ]
+ },
+ "ecto": {
+  "ask": "Kalau ECTO naik, apa yang harus HR periksa lebih dulu?",
+  "intro": [
+   "ECTO membantu melihat berapa besar biaya tenaga kerja dibandingkan dengan penjualan bersih pada periode yang sama. Saat ECTO 15%, biaya tenaga kerja setara dengan Rp15 dari setiap Rp100 penjualan. Sisa Rp85 masih harus menutup biaya lain seperti bahan, sewa dan distribusi.",
+   "Buat daftar komponen biaya bersama Finance. Sepakati perlakuan gaji produksi, lembur, bonus, THR, kontribusi perusahaan dan tenaga eksternal. Untuk membaca tren, samakan cara mengakui biaya musiman setiap bulan. Saat menghitung laba, jangan kurangi lagi komponen gaji yang sudah tercakup dalam HPP atau OPEX."
+  ],
+  "cases": [
+   {
+    "title": "Omzet normal",
+    "story": "Perusahaan menjual produk senilai Rp10 miliar sebulan. Biaya tenaga kerja Rp1,5 miliar. Manajemen memakai 15% sebagai target simulasi.",
+    "rows": [
+     [
+      "Hitung rasio",
+      "Rp1,5 miliar ÷ Rp10 miliar × 100% = 15%."
+     ],
+     [
+      "Baca target",
+      "Pada omzet tersebut, 15% setara Rp1,5 miliar. Biaya aktual sama dengan anggaran berbasis rasio."
+     ],
+     [
+      "Periksa kelayakan",
+      "Bandingkan laba, jam lembur dan keterlambatan pengiriman. Tim bisa mencapai target biaya sambil menanggung beban kerja berlebihan."
+     ]
+    ],
+    "lesson": "Untuk menyusun target internal, hitung berapa pendapatan yang tersisa setelah biaya selain tenaga kerja dan laba sasaran. Periksa hasilnya terhadap kapasitas minimum yang diperlukan."
+   },
+   {
+    "title": "Omzet turun",
+    "story": "Bulan berikutnya omzet turun menjadi Rp6 miliar karena pesanan berkurang. Biaya tenaga kerja tetap Rp1,5 miliar.",
+    "rows": [
+     [
+      "Hitung ulang",
+      "Rp1,5 miliar ÷ Rp6 miliar = 25%. ECTO naik 10 poin persentase walau biaya karyawan sama."
+     ],
+     [
+      "Uji dua arah",
+      "Pada omzet Rp6 miliar, target 15% setara Rp900 juta. Jika biaya tetap Rp1,5 miliar, omzet yang dibutuhkan untuk mencapai 15% adalah Rp10 miliar."
+     ],
+     [
+      "Cari penyebab",
+      "Minta Sales menjelaskan proyeksi order dan cek utilisasi per shift. Bedakan penurunan musiman dari kehilangan pelanggan jangka panjang."
+     ]
+    ],
+    "lesson": "Jarak Rp600 juta terhadap target merupakan hasil perhitungan skenario. Mengubahnya langsung menjadi target pemotongan gaji atau jumlah orang mengabaikan kebutuhan operasional."
+   }
+  ],
+  "insight": "Tidak ada dasar untuk menganggap 15% atau 20% sebagai batas universal. Bandingkan dengan margin, riwayat perusahaan, jenis pekerjaan dan keberlanjutan beban kerja.",
+  "preset": [
+   6,
+   1.5,
+   15
+  ]
+ },
+ "hc": {
+  "ask": "Kalau pendapatan per orang naik, apakah produktivitas juga naik?",
+  "intro": [
+   "Revenue per employee meratakan omzet ke seluruh orang dalam populasi yang dipilih. Angka ini menggambarkan skala kegiatan ekonomi per orang, termasuk kontribusi fungsi pendukung yang tidak menjual langsung. Profit per employee memakai laba bersih sehingga perubahan harga bahan baku atau bunga juga dapat memengaruhinya.",
+   "Pastikan satuan orang konsisten. Jika campuran pekerja penuh waktu dan paruh waktu berubah, hitung pula ukuran per FTE. Untuk mengukur kemampuan menghasilkan barang atau layanan, tambahkan ukuran operasional seperti unit baik per jam, ketepatan waktu atau jumlah kasus yang selesai."
+  ],
+  "cases": [
+   {
+    "title": "Tim 50 orang",
+    "story": "Sebuah unit memiliki omzet Rp1 miliar, laba bersih Rp100 juta, rata-rata 50 orang dan biaya tenaga kerja Rp150 juta pada periode yang sama.",
+    "rows": [
+     [
+      "RPE",
+      "Rp1 miliar ÷ 50 = Rp20 juta pendapatan per orang."
+     ],
+     [
+      "PPE",
+      "Rp100 juta ÷ 50 = Rp2 juta laba bersih per orang."
+     ],
+     [
+      "HCROI versi latihan",
+      "Jika seluruh pos lain tercakup di laba, (Rp100 juta + Rp150 juta) ÷ Rp150 juta = 1,67 kali."
+     ]
+    ],
+    "lesson": "Tuliskan metode HCROI yang dipakai. Nilai 1,67 kali di sini membandingkan nilai sebelum biaya tenaga kerja dengan biaya tersebut. Jangan menyebutnya laba bersih 167%."
+   },
+   {
+    "title": "Tim 40 orang",
+    "story": "Dalam laporan pembanding, rata-rata HC internal hanya 40 karena sebagian fungsi kini dilayani vendor. Untuk mengisolasi efek penyebut, tahan semua nominal tetap.",
+    "rows": [
+     [
+      "RPE",
+      "Rp1 miliar ÷ 40 = Rp25 juta per orang."
+     ],
+     [
+      "PPE",
+      "Rp100 juta ÷ 40 = Rp2,5 juta per orang."
+     ],
+     [
+      "Perubahan",
+      "Keduanya naik 25% tanpa tambahan omzet maupun laba. Sebagian jam kerja kini mungkin berada di luar populasi yang dihitung."
+     ]
+    ],
+    "lesson": "Untuk menilai apakah layanan vendor memperbaiki efisiensi, bandingkan total biaya termasuk vendor, jam kerja setara dan hasil layanan."
+   }
+  ],
+  "insight": "Pisahkan pertanyaan tentang skala bisnis, hasil per jam dan kontribusi individu. Satu angka rata-rata perusahaan tidak cukup untuk memberi nilai kinerja seseorang.",
+  "preset": [
+   1000,
+   100,
+   40,
+   150
+  ]
+ },
+ "sales": {
+  "ask": "Apakah menambah calon klien selalu menghasilkan lebih banyak proyek?",
+  "intro": [
+   "Sales funnel memetakan calon pelanggan dari kontak awal sampai kesepakatan. Sepakati kapan seseorang dianggap lead, kapan kebutuhan dan anggarannya cukup jelas untuk disebut prospek, serta bukti yang menyatakan deal sudah terjadi. Misalnya, Work! dapat memakai persetujuan ruang lingkup dan fee secara tertulis sebagai penanda deal dalam laporan internal.",
+   "Hitung satu peluang penjualan sekali walaupun ada tiga orang dari klien yang sama mengikuti rapat. Catat penyebab setiap peluang berhenti. Syarat yang tidak sesuai sejak awal perlu ditangani dengan cara berbeda dari proposal yang berhenti setelah negosiasi."
+  ],
+  "cases": [
+   {
+    "title": "100 lead",
+    "story": "Dalam satu kelompok pemasaran ada 100 lead, 40 prospek, 20 proposal, dan 5 proyek disepakati.",
+    "rows": [
+     [
+      "Kualifikasi",
+      "40 dari 100 lead masuk kriteria, atau 40%."
+     ],
+     [
+      "Penawaran",
+      "20 dari 40 prospek menerima proposal, atau 50%."
+     ],
+     [
+      "Penutupan",
+      "5 dari 20 proposal menjadi deal, atau 25%. Hasil akhir dari semua lead adalah 5%."
+     ]
+    ],
+    "lesson": "Jika pola stabil, sepuluh proyek membutuhkan sekitar 40 proposal. Gunakan itu untuk merencanakan beban penyusunan proposal dan jadwal pertemuan."
+   },
+   {
+    "title": "200 lead",
+    "story": "Kampanye baru menghasilkan 200 lead. Jumlah prospek, proposal, dan proyek tetap seperti sebelumnya.",
+    "rows": [
+     [
+      "Kualitas awal",
+      "40 ÷ 200 = 20% lead memenuhi syarat. Dulu proporsinya 40%."
+     ],
+     [
+      "Hasil akhir",
+      "5 ÷ 200 = 2,5%. Konversi proposal masih 25%."
+     ],
+     [
+      "Keputusan",
+      "Periksa apakah iklan menarik tipe perusahaan yang cocok dan apakah kriteria anggaran cukup jelas pada kontak pertama."
+     ]
+    ],
+    "lesson": "Tambahan 100 lead hanya menambah pekerjaan penyaringan pada contoh ini. Perbaiki sasaran kampanye sebelum menambah waktu untuk menulis proposal."
+   }
+  ],
+  "insight": "Bedakan nilai kesepakatan, pendapatan yang sudah diakui, dan uang yang sudah diterima. Satu proyek dapat melewati ketiganya pada tanggal berbeda.",
+  "preset": [
+   200,
+   40,
+   20,
+   5
+  ]
+ },
+ "cac": {
+  "ask": "Berapa yang layak dikeluarkan untuk mendapatkan satu klien?",
+  "intro": [
+   "CAC membagi biaya mendapatkan pelanggan dengan pelanggan baru yang benar-benar diperoleh. Masukkan biaya kampanye dan waktu penjualan yang relevan. Jika perjalanan dari kontak awal sampai kontrak berlangsung berbulan-bulan, cocokkan pengeluaran dengan kelompok pelanggan yang dihasilkan.",
+   "Untuk menguji apakah biaya itu bisa kembali, pakai kontribusi per pesanan setelah biaya layanan langsung. Kalikan dengan perkiraan pesanan selama hubungan pelanggan. Model sederhana ini mengabaikan perubahan nilai uang sepanjang waktu serta biaya tetap. Uji asumsi pesanan ulang dengan data, terutama untuk jasa yang dibeli hanya ketika ada lowongan."
+  ],
+  "cases": [
+   {
+    "title": "Empat pesanan",
+    "story": "Work! mengeluarkan Rp2 juta untuk mendapatkan lima klien. Kontribusi per order Rp300 ribu. Data kelompok lama dipakai sebagai asumsi awal empat order per klien.",
+    "rows": [
+     [
+      "CAC",
+      "Rp2 juta ÷ 5 = Rp400 ribu untuk satu klien baru."
+     ],
+     [
+      "LTV kontribusi",
+      "Rp300 ribu × 4 = Rp1,2 juta. Perbandingannya dengan CAC adalah 3 kali."
+     ],
+     [
+      "Pemulihan biaya",
+      "Order pertama menyisakan kekurangan Rp100 ribu. Setelah order kedua, total kontribusi Rp600 ribu sudah melebihi biaya akuisisi."
+     ]
+    ],
+    "lesson": "Selisih sepanjang hubungan Rp800 ribu per klien masih harus menutup biaya tetap. Periksa berapa lama jeda sampai pesanan kedua diterima dan dibayar."
+   },
+   {
+    "title": "Sekali pesan",
+    "story": "Klien dari kampanye baru rata-rata hanya memesan satu kali. Biaya mendapatkan klien dan kontribusi per pesanan tetap.",
+    "rows": [
+     [
+      "LTV baru",
+      "Rp300 ribu × 1 = Rp300 ribu."
+     ],
+     [
+      "Rasio",
+      "Rp300 ribu ÷ Rp400 ribu = 0,75 kali."
+     ],
+     [
+      "Selisih",
+      "Kontribusi kurang Rp100 ribu per klien. Untuk lima klien, kekurangannya Rp500 ribu sebelum biaya tetap."
+     ]
+    ],
+    "lesson": "Pertimbangkan kanal yang lebih hemat, paket dengan kontribusi lebih tinggi atau layanan lanjutan yang memang diperlukan klien."
+   }
+  ],
+  "insight": "Angka tiga kali adalah hasil skenario pertama. Untuk menentukan keputusan, periksa margin, kecepatan pembayaran, dan kemungkinan pembelian ulang yang realistis.",
+  "preset": [
+   2000,
+   5,
+   300,
+   1
+  ]
+ },
+ "ads": {
+  "ask": "Mengapa iklan dengan ROAS empat kali masih bisa merugi?",
+  "intro": [
+   "ROAS membandingkan penjualan yang dikaitkan dengan iklan dengan biaya iklan. Untuk melihat kelayakan ekonomi, hitung berapa yang tersisa dari penjualan setelah biaya variabel seperti pemenuhan order, bahan, biaya platform dan ongkir yang ditanggung penjual. Dalam latihan ini iklan belum dikurangkan saat menghitung margin kontribusi.",
+   "ROAS impas iklan adalah kebalikan margin kontribusi dalam desimal. Jika setiap Rp1 penjualan hanya menyisakan Rp0,20, kamu memerlukan Rp5 penjualan untuk menutup Rp1 iklan. Biaya tetap masih harus dibiayai setelah tahap tersebut."
+  ],
+  "cases": [
+   {
+    "title": "Margin 20%",
+    "story": "Belanja iklan Rp3 juta menghasilkan 24 order dengan omzet Rp12 juta. Margin kontribusi sebelum iklan sebesar 20%.",
+    "rows": [
+     [
+      "ROAS dan AOV",
+      "Rp12 juta ÷ Rp3 juta = 4 kali. Rata-rata pesanan Rp12 juta ÷ 24 = Rp500 ribu."
+     ],
+     [
+      "Kontribusi",
+      "20% × Rp12 juta = Rp2,4 juta. Setelah iklan, masih ada kekurangan Rp600 ribu."
+     ],
+     [
+      "Ambang impas",
+      "1 ÷ 0,20 = 5 kali. Dengan belanja Rp3 juta, omzet perlu mencapai Rp15 juta untuk menutup iklan."
+     ]
+    ],
+    "lesson": "Menambah anggaran dengan ekonomi per pesanan yang persis sama akan memperbesar kekurangan. Cari peluang memperbaiki biaya layanan atau komposisi pesanan."
+   },
+   {
+    "title": "Margin 40%",
+    "story": "Kampanye kedua menjual paket dengan margin kontribusi 40%. Omzet, jumlah transaksi dan biaya iklan sama.",
+    "rows": [
+     [
+      "Ukuran iklan",
+      "ROAS tetap 4 kali dan rata-rata pesanan tetap Rp500 ribu."
+     ],
+     [
+      "Kontribusi",
+      "40% × Rp12 juta = Rp4,8 juta. Setelah iklan tersisa Rp1,8 juta."
+     ],
+     [
+      "Ambang impas",
+      "1 ÷ 0,40 = 2,5 kali. Angka aktual kini di atas titik impas iklan."
+     ]
+    ],
+    "lesson": "Perbedaan Rp2,4 juta setelah iklan sepenuhnya berasal dari margin. Periksa kapasitas dan biaya tetap sebelum memperluas kampanye."
+   }
+  ],
+  "insight": "Pastikan penjualan yang sama tidak diklaim penuh oleh beberapa kanal iklan. Cocokkan nomor pesanan, retur dan jendela atribusi sebelum menghitung.",
+  "preset": [
+   12,
+   3,
+   24,
+   40
+  ]
+ },
+ "oee": {
+  "ask": "Di mana kapasitas mesin yang direncanakan hilang?",
+  "intro": [
+   "OEE menggabungkan tiga peluang kehilangan hasil. Pertama, mesin bisa berhenti ketika seharusnya beroperasi. Kedua, ketika menyala, mesin mungkin berjalan lebih lambat dari laju ideal. Ketiga, sebagian produk yang dihasilkan mungkin harus ditolak atau dikerjakan ulang. Setiap faktor diterapkan pada bagian yang tersisa dari tahap sebelumnya.",
+   "Untuk membaca data, tetapkan waktu produksi terencana, catat durasi berjalan aktual, gunakan waktu siklus ideal yang sesuai jenis produk dan hitung produk baik pada proses pertama. Menjumlah lalu merata-ratakan ketiga persentase akan mengabaikan bagaimana kehilangan tersebut menumpuk."
+  ],
+  "cases": [
+   {
+    "title": "Kondisi awal",
+    "story": "Sebuah lini dijadwalkan 500 menit dan berjalan 450 menit. Laju ideal 40 unit per menit. Dari 17.100 unit yang dibuat, 16.929 lolos pada proses pertama.",
+    "rows": [
+     [
+      "Availability",
+      "450 ÷ 500 = 90%. Ada 50 menit waktu produksi yang hilang."
+     ],
+     [
+      "Performance",
+      "Pada 450 menit, kapasitas ideal 18.000 unit. Hasil aktual 17.100 ÷ 18.000 = 95%."
+     ],
+     [
+      "Quality dan OEE",
+      "16.929 ÷ 17.100 = 99%. Kalikan 0,90 × 0,95 × 0,99 untuk memperoleh 84,645%, dibulatkan menjadi 84,65%."
+     ]
+    ],
+    "lesson": "Dari setiap 100 unit kapasitas ideal dalam jadwal, sekitar 85 setara unit baik dihasilkan. Di laporan produksi, gunakan jumlah unit aktual untuk rasio kualitas."
+   },
+   {
+    "title": "Gangguan mesin bertambah",
+    "story": "Gangguan tambahan membuat waktu berjalan turun menjadi 400 dari 500 menit. Laju relatif dan mutu tetap pada tingkat sebelumnya.",
+    "rows": [
+     [
+      "Availability",
+      "400 ÷ 500 = 80%."
+     ],
+     [
+      "OEE baru",
+      "0,80 × 0,95 × 0,99 = 75,24%."
+     ],
+     [
+      "Selisih",
+      "OEE turun sekitar 9,41 poin persentase. Tinjau catatan waktu berhenti dan kelompokkan durasi menurut penyebab."
+     ]
+    ],
+    "lesson": "Jika kehilangan terbesar berasal dari menunggu material, koordinasikan pasokan ke lini. Menambah kecepatan mesin tidak menghilangkan waktu tunggu itu."
+   }
+  ],
+  "insight": "Bahas kualitas data dan penyebab bersama operator. Hindari memakai angka efektivitas mesin sebagai penilaian tunggal kinerja manusia.",
+  "preset": [
+   80,
+   95,
+   99
+  ]
+ },
+ "quality": {
+  "ask": "Bagaimana meningkatkan hasil tanpa menambah jam kerja?",
+  "intro": [
+   "Output total menghitung semua unit yang diproduksi. Unit baik menghitung barang yang memenuhi syarat. Utilisasi membandingkan jumlah yang diproduksi dengan kapasitas yang tersedia. Produktivitas tenaga kerja pada latihan ini membandingkan unit baik dengan seluruh jam kerja orang yang terlibat.",
+   "Tentukan lebih dahulu aturan pemeriksaan. Di sini setiap unit diklasifikasikan satu kali sehingga yield dan defect rate berjumlah 100%. Jika satu unit dapat memiliki tiga jenis cacat, jumlah temuan cacat berbeda dari jumlah unit cacat. Simpan keduanya pada kolom terpisah."
+  ],
+  "cases": [
+   {
+    "title": "45 unit cacat",
+    "story": "Tim menghasilkan 900 unit dari kapasitas 1.200 unit. Ada 45 unit cacat dan total waktu kerja 90 jam-orang.",
+    "rows": [
+     [
+      "Mutu",
+      "900 − 45 = 855 unit baik. Yield 855 ÷ 900 = 95%, defect rate 5%."
+     ],
+     [
+      "Kapasitas",
+      "900 ÷ 1.200 = 75%. Periksa apakah sisa kapasitas disengaja karena permintaan terbatas."
+     ],
+     [
+      "Produktivitas",
+      "855 ÷ 90 = 9,5 unit baik per jam-orang."
+     ]
+    ],
+    "lesson": "Menggunakan 900 sebagai pembilang produktivitas akan menghasilkan 10 unit per jam, tetapi menyamarkan hasil yang tidak memenuhi syarat."
+   },
+   {
+    "title": "18 unit cacat",
+    "story": "Setelah perbaikan proses, tim memproduksi 900 unit dalam 90 jam yang sama. Kini hanya 18 unit cacat.",
+    "rows": [
+     [
+      "Mutu",
+      "882 unit baik menghasilkan yield 98% dan defect rate 2%."
+     ],
+     [
+      "Kapasitas",
+      "Utilisasi masih 75% karena output total belum berubah."
+     ],
+     [
+      "Produktivitas",
+      "882 ÷ 90 = 9,8 unit baik per jam. Ada tambahan 27 unit baik tanpa jam ekstra."
+     ]
+    ],
+    "lesson": "Nilai tambahan bisa diperkirakan dari biaya rework yang dihindari atau kontribusi unit tambahan yang benar-benar terjual. Hindari menghitung manfaat yang sama dua kali."
+   }
+  ],
+  "insight": "Pelanggaran keselamatan atau keamanan pangan memerlukan penanganan tersendiri sesuai prosedur. Rata-rata mutu yang tinggi tidak membuat pelanggaran kritis dapat diterima.",
+  "preset": [
+   900,
+   18,
+   90,
+   1200
+  ]
+ },
+ "service": {
+  "ask": "Bagaimana menghitung pesanan yang terlambat sekaligus tidak lengkap?",
+  "intro": [
+   "SLA adalah komitmen layanan yang disepakati. OTIF mengukur proporsi pesanan yang memenuhi dua syarat sekaligus, sampai pada waktu yang dijanjikan dan dalam jumlah lengkap. Tentukan apakah tanggal yang dinilai adalah tanggal kirim atau tanggal terima. Samakan pula satuan pesanan, baris order, atau unit barang.",
+   "Buat empat kelompok yang saling terpisah. Satu kelompok berhasil sepenuhnya, satu hanya terlambat, satu hanya kurang barang, dan satu mengalami kedua masalah. Cara ini menghindari perhitungan ganda sekaligus menunjukkan jenis masalah yang perlu diperbaiki."
+  ],
+  "cases": [
+   {
+    "title": "Dua gagal ganda",
+    "story": "Dari 100 pesanan yang jatuh tempo, 8 hanya terlambat, 4 hanya tidak lengkap, dan 2 mengalami kedua masalah.",
+    "rows": [
+     [
+      "Hitung gagal unik",
+      "8 + 4 + 2 = 14 pesanan gagal. Setiap pesanan muncul tepat satu kali."
+     ],
+     [
+      "Hitung berhasil",
+      "100 − 14 = 86. OTIF = 86%."
+     ],
+     [
+      "Cek silang",
+      "Total terlambat 10 dan total tidak lengkap 6. Jika memakai jumlah itu, kurangi 2 yang terhitung ganda. Hasilnya tetap 14."
+     ]
+    ],
+    "lesson": "Tinjau ketepatan jadwal untuk 10 pesanan terlambat dan ketersediaan atau pengambilan barang untuk 6 yang kurang lengkap."
+   },
+   {
+    "title": "Empat gagal ganda",
+    "story": "Kini empat pesanan mengalami kedua masalah. Jumlah yang hanya terlambat atau hanya kurang tetap seperti sebelumnya dan total jatuh tempo masih 100.",
+    "rows": [
+     [
+      "Hitung gagal",
+      "8 + 4 + 4 = 16 pesanan."
+     ],
+     [
+      "Hasil",
+      "84 memenuhi kedua syarat, jadi OTIF turun ke 84%."
+     ],
+     [
+      "Adaptasi layanan",
+      "Untuk jasa perekrutan, definisikan “lengkap” sebagai jumlah profil yang memenuhi kriteria wajib disertai bukti yang telah disepakati."
+     ]
+    ],
+    "lesson": "Jika tiga CV dijanjikan hari Jumat, mengirim dua CV yang lengkap pada Jumat dan satu pada Senin belum memenuhi kedua syarat secara bersamaan."
+   }
+  ],
+  "insight": "Sepakati sejak awal cara menilai perubahan tanggal atas permintaan pelanggan. Catat tanggal lama, tanggal baru, dan siapa yang menyetujui.",
+  "preset": [
+   100,
+   8,
+   4,
+   4
+  ]
+ },
+ "strategy": {
+  "ask": "Bagaimana menerjemahkan tujuan bisnis menjadi pekerjaan HR?",
+  "intro": [
+   "Visi menjelaskan kondisi masa depan yang ingin dicapai. Strategi memilih pelanggan yang dilayani dan cara memberi nilai kepada mereka. Pilihan itu menentukan proses yang harus unggul, keterampilan yang perlu dilatih dan ukuran yang perlu dipantau oleh manajemen.",
+   "Dalam OKR, objective menggambarkan perubahan yang diinginkan. Key result menguji apakah perubahan itu terjadi dalam periode tertentu. KPI dapat terus dipantau dari bulan ke bulan, bahkan setelah satu OKR berakhir. Sebuah KPI bisa dipakai sebagai key result ketika kamu memberi titik awal, target, dan tenggat."
+  ],
+  "cases": [
+   {
+    "title": "Strategi layanan",
+    "story": "Klien Work! merasa banyak CV perlu disaring ulang. Tim ingin membuat daftar kandidat yang dikirim lebih relevan.",
+    "rows": [
+     [
+      "Tentukan baseline",
+      "Dalam kuartal lalu, klien mengundang 20 dari 50 kandidat yang diajukan. Tingkat undangan 40%."
+     ],
+     [
+      "Rumuskan hasil",
+      "Dalam kuartal berikutnya, tingkatkan rasio undangan menjadi 60% dengan komposisi posisi yang sebanding."
+     ],
+     [
+      "Pilih tindakan",
+      "Uji rapat kalibrasi kriteria dan contoh profil sebelum sourcing. Pantau waktu pengiriman dan jumlah kandidat layak."
+     ]
+    ],
+    "lesson": "Jika 30 dari 50 kandidat diundang pada periode berikutnya, target kuantitatif tercapai. Tinjau masukan klien untuk memahami apa yang berubah."
+   },
+   {
+    "title": "Target yang menyesatkan",
+    "story": "Tim lain mengirim hanya lima profil dan empat diundang. Rasio 80% terlihat sangat baik, tetapi delapan lowongan lain belum menerima kandidat.",
+    "rows": [
+     [
+      "Baca jumlah",
+      "Empat undangan masih jauh di bawah 20 undangan periode awal."
+     ],
+     [
+      "Tambahkan ukuran",
+      "Tampilkan cakupan posisi, jumlah profil layak, serta persentase pengiriman sesuai SLA."
+     ],
+     [
+      "Periksa dampak",
+      "Telusuri apakah tim menghindari posisi sulit demi menjaga rasio undangan."
+     ]
+    ],
+    "lesson": "Gunakan gabungan ukuran yang menilai kualitas sekaligus jangkauan layanan. Jelaskan konsekuensi ketika metrik saling bertentangan."
+   }
+  ],
+  "insight": "Dalam rapat, coba lengkapi kalimat “Kami ingin mengubah …, akan tahu berhasil jika …, dan akan menjaga agar … tidak memburuk.”"
+ },
+ "risk": {
+  "ask": "Mengapa risiko yang jarang terjadi masih perlu perhatian tinggi?",
+  "intro": [
+   "Mulailah dengan tujuan yang terancam. Rumuskan penyebab, kejadian, lalu akibatnya. Misalnya, hanya satu orang menguasai proses transfer sehingga ketidakhadiran mendadak bisa membuat gaji terlambat. Tiga bagian tersebut membantu tim memilih pengendalian yang tepat.",
+   "Dalam matriks latihan ini, beri nilai kemungkinan dan dampak dari 1 sampai 5 dengan kesepakatan tim. Nilai awal menggambarkan kondisi sebelum kontrol yang dianalisis, sedangkan nilai tersisa memperkirakan keadaan setelahnya. Di sini kontrol hanya mengubah kemungkinan agar kamu bisa melihat efek satu variabel."
+  ],
+  "cases": [
+   {
+    "title": "Kontrol mengurangi peluang",
+    "story": "Tim menganggap kemungkinan keterlambatan bernilai 4 dan dampaknya 5. Setelah melatih petugas cadangan serta menguji prosedur, kemungkinan diperkirakan turun menjadi 2.",
+    "rows": [
+     [
+      "Sebelum kontrol",
+      "4 × 5 = 20. Uraikan alasan nilai tersebut, termasuk pengalaman pada periode sebelumnya."
+     ],
+     [
+      "Sesudah kontrol",
+      "2 × 5 = 10. Bukti yang relevan adalah keberhasilan petugas cadangan menjalankan simulasi sesuai wewenang."
+     ],
+     [
+      "Tindak lanjut",
+      "Dampak masih 5. Tentukan siapa yang memutuskan eskalasi dan kapan prosedur pemulihan diaktifkan."
+     ]
+    ],
+    "lesson": "Penurunan skor tidak membuktikan peluang sesungguhnya berkurang tepat 50%. Skala ini mengurutkan tingkat risiko untuk diskusi."
+   },
+   {
+    "title": "Peluang rendah, dampak berat",
+    "story": "Bandingkan kehilangan akses sistem pembayaran yang sangat jarang tetapi berat dengan gangguan kecil yang terjadi hampir setiap hari.",
+    "rows": [
+     [
+      "Gangguan kritis",
+      "Kemungkinan 1 × dampak 5 menghasilkan skor 5."
+     ],
+     [
+      "Gangguan rutin",
+      "Kemungkinan 5 × dampak 1 juga menghasilkan skor 5."
+     ],
+     [
+      "Perbedaan tindakan",
+      "Yang pertama mungkin memerlukan jalur pemulihan teruji. Yang kedua dapat ditangani lewat perbaikan proses rutin dan pemantauan frekuensi."
+     ]
+    ],
+    "lesson": "Buka matriks dan coba kedua koordinatnya. Nilai yang sama masih dapat menyertai konsekuensi serta penanggung jawab yang berbeda."
+   }
+  ],
+  "insight": "Warna dan angka adalah alat bantu latihan. Saat menetapkan prioritas, pertimbangkan kewajiban, ketidakpastian, serta dampak berat yang harus dieskalasi.",
+  "preset": [
+   1,
+   5,
+   1
+  ]
+ },
+ "i30405": {
+  "ask": "Apa yang membuat proses rekrutmen bisa dipertanggungjawabkan?",
+  "intro": [
+   "ISO 30405 memberi panduan tentang cara organisasi menarik, mencari, menilai, dan mempekerjakan kandidat sambil memperhatikan pengalaman mereka. Untuk memakainya, ikuti satu lowongan dari permintaan awal sampai keputusan. Periksa apakah informasi pekerjaan yang diterima kandidat selaras dengan yang dipakai penilai dan pemberi persetujuan.",
+   "Sebelum membuka pencarian, sepakati pembagian peran antara klien, recruiter, dan manajer. Tentukan siapa memutuskan kelayakan, siapa menyampaikan syarat kerja, serta bagaimana perubahan dicatat. Sesudah perekrutan, bandingkan hasil proses dengan kebutuhan awal dan kumpulkan umpan balik dari kedua pihak."
+  ],
+  "cases": [
+   {
+    "title": "Kriteria berubah",
+    "story": "Klien awalnya menerima lulusan baru untuk admin gudang. Setelah tiga wawancara, manajer meminta dua tahun pengalaman karena kandidat harus menangani klaim vendor secara mandiri.",
+    "rows": [
+     [
+      "Periksa alasan",
+      "Tanyakan jenis klaim dan tingkat keputusan yang harus diambil. Cari tahu apakah pengalaman dua tahun benar-benar mengukur kemampuan tersebut."
+     ],
+     [
+      "Kalibrasi",
+      "Jika tugas berubah, revisi uraian, simulasi kerja dan rubrik. Sepakati waktu berlakunya kriteria baru."
+     ],
+     [
+      "Jaga konsistensi",
+      "Tinjau kandidat yang sudah diproses dengan kesempatan setara untuk menunjukkan kemampuan terkait dan komunikasikan perubahan secara jelas."
+     ]
+    ],
+    "lesson": "Contoh bukti yang berguna adalah dua versi hiring brief, alasan perubahan, daftar kandidat terdampak dan catatan komunikasi."
+   },
+   {
+    "title": "Kandidat menghilang",
+    "story": "Pada posisi lain, banyak kandidat berhenti membalas setelah wawancara terakhir. Manajer menduga kandidat kurang serius.",
+    "rows": [
+     [
+      "Bandingkan waktu",
+      "Hitung hari dari wawancara ke kabar berikutnya untuk kandidat yang bertahan dan yang menarik diri."
+     ],
+     [
+      "Cari suara kandidat",
+      "Periksa masukan sukarela tentang jadwal, informasi gaji, lokasi dan kepastian keputusan."
+     ],
+     [
+      "Uji perbaikan",
+      "Jadwalkan pembaruan status dan sepakati penanggung jawabnya. Pantau kembali proporsi pengunduran diri."
+     ]
+    ],
+    "lesson": "Jika kehilangan kandidat turun, cek juga apakah jenis posisi dan ketentuan tawaran berubah. Perbaikan komunikasi mungkin hanya salah satu penyebabnya."
+   }
+  ],
+  "insight": "Jadwal respons dan ambang seleksi ditetapkan sesuai konteks lowongan. Panduan rekrutmen tidak menetapkan satu target hari untuk semua posisi."
+ },
+ "i30408": {
+  "ask": "Siapa yang berhak memutuskan hal yang berdampak pada karyawan?",
+  "intro": [
+   "Human governance membahas bagaimana pimpinan mengarahkan, mengawasi dan mempertanggungjawabkan keputusan terkait manusia. Pikirkan tiga lapisan kerja. Pimpinan menetapkan prinsip serta kewenangan, pengelola proses menerapkannya pada kasus nyata, dan peninjau melihat pola hasil serta menindaklanjuti penyimpangan.",
+   "Dalam praktik, tuliskan hak keputusan, kriteria, pihak yang harus dimintai pertimbangan dan jalur pengajuan keberatan. Periksa juga bagaimana organisasi menangani konflik kepentingan. Proses yang terlalu bergantung pada kebiasaan seorang manajer mudah berubah saat orangnya berganti."
+  ],
+  "cases": [
+   {
+    "title": "Promosi internal",
+    "story": "Dua supervisor dicalonkan menjadi kepala unit. Salah satu calon adalah mantan rekan usaha manajer yang ikut menilai.",
+    "rows": [
+     [
+      "Petakan kewenangan",
+      "Periksa siapa yang boleh mengusulkan, menilai bukti dan memberikan keputusan akhir."
+     ],
+     [
+      "Kelola konflik",
+      "Catat hubungan yang relevan. Gunakan penilai independen sesuai prosedur dan batasi keterlibatan pihak yang berkepentingan."
+     ],
+     [
+      "Tinjau keputusan",
+      "Bandingkan hasil kerja dan kompetensi calon dengan kriteria yang ditetapkan sebelum nominasi."
+     ]
+    ],
+    "lesson": "Contoh rekam keputusan memuat nama peran penilai, bukti yang dipertimbangkan, alasan pemilihan dan kanal peninjauan yang tersedia."
+   },
+   {
+    "title": "Pengecualian gaji",
+    "story": "Divisi tertentu berulang kali mendapat persetujuan gaji di luar rentang. Setiap berkas memiliki tanda tangan pejabat yang berwenang.",
+    "rows": [
+     [
+      "Lihat pola",
+      "Hitung jumlah pengecualian relatif terhadap seluruh penawaran per divisi dan kelompok jabatan."
+     ],
+     [
+      "Cari sebab",
+      "Periksa kelangkaan kompetensi, ketepatan grade, kualitas data pasar, serta konsistensi akses ke jalur pengecualian."
+     ],
+     [
+      "Tinjau kebijakan",
+      "Bila banyak pengecualian terjadi pada satu jenis jabatan, evaluasi kembali rentang dan tata cara persetujuannya."
+     ]
+    ],
+    "lesson": "Otorisasi tiap transaksi dapat benar sementara pola keseluruhannya menunjukkan kebijakan perlu diperbarui."
+   }
+  ],
+  "insight": "Uji tata kelola dengan memilih satu keputusan lama. Apakah peninjau baru dapat memahami siapa yang berwenang, bukti apa yang dipakai, dan bagaimana pihak terdampak dapat meminta penjelasan?"
+ },
+ "i30409": {
+  "ask": "Bagaimana berpindah dari forecast bisnis ke keputusan tenaga kerja?",
+  "intro": [
+   "ISO 30409 memberikan kerangka yang dapat disesuaikan untuk merencanakan jumlah orang, jenis keterampilan, lokasi dan waktu kebutuhan. Mulai dari skenario bisnis. Ubah pesanan, perluasan cabang atau perubahan teknologi menjadi pekerjaan yang harus dituntaskan, lalu hitung kapasitas efektif untuk setiap jenis tugas.",
+   "Pasokan tenaga kerja masa depan mencakup kemampuan karyawan saat ini, waktu adaptasi orang baru, rencana mutasi serta potensi kehilangan tenaga. Bandingkan tanggal kebutuhan dengan waktu yang diperlukan untuk merekrut atau melatih. Rencana yang baik menjelaskan kapan keputusan perlu diambil."
+  ],
+  "cases": [
+   {
+    "title": "Musim ramai",
+    "story": "Gudang memperkirakan tambahan 1.200 paket per minggu selama enam minggu. Setiap paket membutuhkan rata-rata enam menit kerja.",
+    "rows": [
+     [
+      "Permintaan tambahan",
+      "1.200 × 6 ÷ 60 = 120 jam tambahan per minggu."
+     ],
+     [
+      "Kapasitas",
+      "Satu FTE efektif 30 jam per minggu. Kebutuhan tambahan setara 4 FTE. Tim terlatih dari unit lain mampu menyediakan 45 jam."
+     ],
+     [
+      "Selisih",
+      "120 − 45 = 75 jam, setara 2,5 FTE per minggu selama puncak."
+     ]
+    ],
+    "lesson": "Bandingkan opsi penjadwalan, pelatihan silang dan dukungan sementara yang sesuai ketentuan. Periksa apakah peminjaman orang menimbulkan kekurangan baru di unit asal."
+   },
+   {
+    "title": "Kompetensi langka",
+    "story": "Jumlah jam seluruh tim terlihat cukup, tetapi hanya dua orang yang mampu memverifikasi pesanan ekspor. Satu orang akan pindah unit dalam delapan minggu.",
+    "rows": [
+     [
+      "Petakan titik rawan",
+      "Catat jumlah verifikasi, jam puncak dan otorisasi yang dibutuhkan per shift."
+     ],
+     [
+      "Hitung waktu persiapan",
+      "Jika latihan dan uji kompetensi memerlukan enam minggu, tersisa dua minggu untuk memulai sebelum waktu persiapan terpakai penuh."
+     ],
+     [
+      "Susun alternatif",
+      "Tunjuk pelatih, calon pengganti, tanggal uji mandiri dan pilihan cadangan bila hasil uji belum memadai."
+     ]
+    ],
+    "lesson": "Rencana ini mengatasi kekurangan kemampuan walau jumlah total orang tidak berubah. Perbarui asumsi saat tanggal mutasi atau volume bergerak."
+   }
+  ],
+  "insight": "Bawa tiga hal ke rapat tenaga kerja, yaitu gap yang terukur, tanggal terakhir untuk bertindak, serta kondisi yang memicu perubahan rencana."
+ },
+ "i30414": {
+  "ask": "Apa yang membuat laporan human capital bisa dipakai mengambil keputusan?",
+  "intro": [
+   "ISO 30414 edisi 2025 memuat persyaratan dan rekomendasi tentang pelaporan dan pengungkapan human capital. Cakupannya luas, dari profil tenaga kerja, keragaman, biaya dan produktivitas sampai kesehatan, kepemimpinan, budaya, relasi kerja, rekrutmen, mobilitas, suksesi, turnover serta pengembangan kemampuan.",
+   "Mulai dengan kebutuhan pembaca dan keputusan yang ingin didukung. Buat kamus indikator yang menjelaskan populasi, unit hitung, periode, sumber, rumus, pengecualian serta pemilik angka. Pisahkan pembahasan internal yang terperinci dari informasi yang tepat untuk diungkapkan lebih luas. Periksa edisi resmi untuk menentukan tuntutan pelaporan yang berlaku."
+  ],
+  "cases": [
+   {
+    "title": "Rekonsiliasi HC",
+    "story": "Direksi membaca laporan bahwa jumlah pekerja akhir kuartal 208. Data awal menunjukkan 200 pekerja, 20 orang masuk, dan 10 orang keluar.",
+    "rows": [
+     [
+      "Uji kewajaran",
+      "200 + 20 − 10 = 210. Ada dua orang yang belum terjelaskan."
+     ],
+     [
+      "Telusuri",
+      "Periksa apakah ada perpindahan antarentitas, koreksi tanggal efektif, atau perubahan kategori tenaga kerja."
+     ],
+     [
+      "Catatan laporan",
+      "Jika dua orang benar-benar pindah keluar dari entitas pelapor, tampilkan perpindahan itu sebagai pos terpisah dan pastikan tidak tercatat dua kali."
+     ]
+    ],
+    "lesson": "Pada tingkat grup, perpindahan internal tersebut mungkin tidak mengubah HC. Sebutkan dengan jelas tingkat organisasi yang dilaporkan."
+   },
+   {
+    "title": "Perubahan cakupan",
+    "story": "Turnover tahun lalu mencakup staf musiman. Tahun ini dashboard otomatis hanya menarik staf reguler. Persentase terlihat turun.",
+    "rows": [
+     [
+      "Buat pembanding",
+      "Hitung kedua tahun pada populasi reguler yang konsisten jika datanya tersedia."
+     ],
+     [
+      "Beri konteks",
+      "Tunjukkan hasil untuk staf musiman secara terpisah jika layak dan kerahasiaan terjaga."
+     ],
+     [
+      "Ungkap batas",
+      "Jika data lama tidak lengkap, jelaskan putusnya keterbandingan sebelum menyampaikan kesimpulan."
+     ]
+    ],
+    "lesson": "Jangan mengatribusikan penurunan pada program retensi sampai perubahan cakupan dan faktor lain ditelaah."
+   }
+  ],
+  "insight": "Laporan yang mudah diuji memiliki jejak dari angka di grafik sampai definisi dan data sumbernya. Target KPI internal perlu diberi label sendiri."
+ },
+ "i30415": {
+  "ask": "Bagaimana membedakan keberagaman dari kesempatan berpartisipasi?",
+  "intro": [
+   "Keberagaman dapat dilihat dari siapa saja yang ada di organisasi. Inklusi terlihat dari kesempatan orang untuk memperoleh informasi, memberikan masukan, menunjukkan kemampuan dan mengambil bagian dalam keputusan yang relevan. Dua tim dengan komposisi serupa bisa memiliki pengalaman kerja yang sangat berbeda.",
+   "Panduan ISO 30415 mengajak organisasi meninjau tanggung jawab dan hasil dari kebijakan serta prosesnya. Periksa perjalanan seseorang dari menerima informasi, memenuhi syarat, berpartisipasi hingga memperoleh manfaat. Gunakan data agregat yang proporsional dan lengkapi dengan masukan yang dikumpulkan secara aman."
+  ],
+  "cases": [
+   {
+    "title": "Akses pelatihan",
+    "story": "Perusahaan membuka kelas supervisor untuk semua shift. Dari 40 orang yang memenuhi syarat di shift pagi, 20 hadir. Dari 20 orang shift malam, hanya 2 hadir.",
+    "rows": [
+     [
+      "Bandingkan kesempatan",
+      "Partisipasi pagi 20 ÷ 40 = 50%. Partisipasi malam 2 ÷ 20 = 10%. Selisihnya 40 poin persentase."
+     ],
+     [
+      "Telusuri hambatan",
+      "Kelas hanya tersedia pukul 09.00 seusai shift malam. Tanyakan jadwal, akses informasi dan kemungkinan pengaturan waktu belajar."
+     ],
+     [
+      "Uji solusi",
+      "Sediakan sesi setara pada waktu lain, gunakan tugas yang menguji kompetensi sama, lalu bandingkan partisipasi berikutnya."
+     ]
+    ],
+    "lesson": "Selisih angka memberi alasan untuk menyelidiki pengalaman peserta. Angka itu saja tidak menjelaskan minat individu atau membuktikan motif tertentu."
+   },
+   {
+    "title": "Jalur promosi",
+    "story": "Nominasi promosi bergantung pada manajer yang mengingat siapa pernah memimpin proyek. Pekerja jarak jauh lebih jarang terlihat dalam rapat kantor.",
+    "rows": [
+     [
+      "Buka informasi",
+      "Umumkan kompetensi dan pengalaman yang diharapkan melalui kanal yang dapat diakses seluruh kandidat yang memenuhi syarat."
+     ],
+     [
+      "Samakan bukti",
+      "Terima portofolio hasil atau catatan proyek terverifikasi dengan rubrik penilaian yang konsisten."
+     ],
+     [
+      "Pantau",
+      "Tinjau siapa mendapat kesempatan memimpin proyek sebelum menilai siapa yang berhasil dipromosikan."
+     ]
+    ],
+    "lesson": "Perbaikan bisa dimulai jauh sebelum panel promosi, yaitu pada pembagian kesempatan memperoleh pengalaman."
+   }
+  ],
+  "insight": "Jaga kerahasiaan saat menyajikan hasil kelompok kecil. Bila orang mudah dikenali, gunakan kelompok yang lebih luas atau ringkasan kualitatif yang aman."
+ },
+ "i30422": {
+  "ask": "Bagaimana membuktikan pelajaran sampai ke pekerjaan sehari-hari?",
+  "intro": [
+   "ISO 30422 membahas pembelajaran formal maupun informal yang mendukung kebutuhan operasional sekarang dan kemampuan jangka panjang. Mulai dari perbedaan antara hasil yang diperlukan dan hasil aktual. Tanyakan apakah orang belum tahu caranya, belum cukup berlatih, atau tidak mempunyai alat dan wewenang untuk melakukannya.",
+   "Rancang pengalaman belajar yang menyerupai pekerjaan. Pilih siapa yang memberi umpan balik dan kapan atasan akan mengamati penerapan. Bedakan bukti kehadiran, kemampuan dalam latihan, perilaku saat kembali bekerja serta dampaknya pada proses. Masing-masing menjawab pertanyaan evaluasi yang berbeda."
+  ],
+  "cases": [
+   {
+    "title": "Kesalahan input",
+    "story": "Sebelum latihan kode transaksi, ditemukan 24 kesalahan dari 600 entri. Setelah latihan, ditemukan 18 kesalahan dari 900 entri dengan tingkat kesulitan serupa.",
+    "rows": [
+     [
+      "Kondisi awal",
+      "24 ÷ 600 = 4 kesalahan per 100 entri."
+     ],
+     [
+      "Hasil berikutnya",
+      "18 ÷ 900 = 2 kesalahan per 100 entri. Penurunan absolut dua poin persentase dan penurunan relatif 50%."
+     ],
+     [
+      "Uji transfer",
+      "Periksa apakah staf kini mengecek dokumen sumber pada kasus pengecualian. Catat perubahan lain seperti validasi otomatis."
+     ]
+    ],
+    "lesson": "Turunnya tingkat kesalahan lebih informatif daripada sekadar berkurangnya enam kesalahan ketika volume berubah. Data tambahan diperlukan untuk mengisolasi dampak kelas."
+   },
+   {
+    "title": "Pelatihan tanpa kesempatan praktik",
+    "story": "Peserta lain mendapat nilai sempurna pada tes dashboard, tetapi sebulan kemudian belum pernah membuat laporan untuk tim.",
+    "rows": [
+     [
+      "Periksa lingkungan",
+      "Temukan apakah peserta memiliki akses, data contoh, waktu dan tugas yang relevan."
+     ],
+     [
+      "Ciptakan praktik",
+      "Berikan tanggung jawab membuat satu laporan mingguan dengan pendamping yang memeriksa logika rumus."
+     ],
+     [
+      "Nilai hasil",
+      "Minta penerima laporan menjelaskan apakah angka membantu keputusan dan bagian mana yang perlu diperbaiki."
+     ]
+    ],
+    "lesson": "Jika akses ternyata belum tersedia, bereskan dulu hambatannya. Mengulang kelas yang sama belum tentu menyelesaikan persoalan."
+   }
+  ],
+  "insight": "Tentukan bukti keberhasilan sebelum memilih vendor pelatihan. Dengan begitu desain tugas dan jadwal tindak lanjut sudah jelas sejak awal."
+ },
+ "i30435": {
+  "ask": "Bagaimana tahu apakah data SDM layak dipakai?",
+  "intro": [
+   "ISO 30435 memusatkan perhatian pada mutu data tenaga kerja dari saat kebutuhan data ditentukan, data direkam, diperbarui, hingga ditinjau kembali. Tentukan dulu tujuan penggunaannya. Sebuah data tanggal masuk bisa cukup untuk mengirim ucapan ulang tahun kerja tetapi kurang tepat untuk menghitung masa kerja jika riwayat perpindahan entitas diabaikan.",
+   "Dalam praktik, uji kelengkapan, ketepatan, konsistensi dan ketepatan waktu terhadap sumber yang disepakati. Tentukan siapa yang berhak mengoreksi dan simpan jejak perubahan. Perlindungan akses serta desain laporan membutuhkan pengendalian tersendiri yang berkaitan dengan mutu data."
+  ],
+  "cases": [
+   {
+    "title": "Duplikasi karyawan",
+    "story": "Sistem menampilkan 120 baris aktif dan 100 ID orang unik. Finance ingin menghitung biaya rata-rata per orang dari biaya Rp600 juta yang sudah dipastikan tidak ganda.",
+    "rows": [
+     [
+      "Pahami baris",
+      "Ternyata 20 orang memegang dua penugasan. Setiap baris mewakili penugasan, sehingga kedua baris bisa sama-sama valid."
+     ],
+     [
+      "Hitung per orang",
+      "Rp600 juta ÷ 100 = Rp6 juta per orang."
+     ],
+     [
+      "Hitung per penugasan",
+      "Rp600 juta ÷ 120 = Rp5 juta per penugasan. Beri nama yang tepat untuk masing-masing indikator."
+     ]
+    ],
+    "lesson": "Pertahankan data penugasan, buat relasi ke tabel orang dan hitung jumlah ID unik bila tujuannya headcount."
+   },
+   {
+    "title": "Kolom lengkap, isi keliru",
+    "story": "Semua 500 baris memiliki tanggal masuk. Pemeriksaan silang menemukan 15 tanggal berbeda dari dokumen sumber yang disetujui.",
+    "rows": [
+     [
+      "Kelengkapan",
+      "500 ÷ 500 = 100%. Seluruh kolom terisi."
+     ],
+     [
+      "Kecocokan",
+      "485 ÷ 500 = 97% cocok dengan sumber. Telusuri apakah ada perbedaan arti tanggal efektif dan tanggal input."
+     ],
+     [
+      "Perbaiki",
+      "Koreksi melalui pemilik data dan jalankan kembali laporan masa kerja yang terdampak."
+     ]
+    ],
+    "lesson": "Kolom wajib isi membantu mencegah data kosong. Validasi nilai dan definisi tetap diperlukan untuk mendeteksi data yang salah."
+   }
+  ],
+  "insight": "Simpan log masalah dengan aturan yang gagal, data terdampak, penyebab, pemilik, tanggal perbaikan dan hasil uji ulang. Gunakan data anonim dalam latihan."
+ },
+ "i9001": {
+  "ask": "Bagaimana mengubah keluhan berulang menjadi perbaikan proses?",
+  "intro": [
+   "ISO 9001 menetapkan persyaratan untuk sistem manajemen mutu. Dalam konteks HR, lihat sebuah layanan sebagai rangkaian masukan, pekerjaan, pemeriksaan dan hasil yang digunakan orang lain. Tentukan apa yang harus benar, siapa yang mengendalikan proses, dan bagaimana organisasi mengetahui bila hasilnya menyimpang.",
+   "Ketika ketidaksesuaian terjadi, tangani dampaknya pada penerima layanan. Setelah itu telusuri penyebab, periksa apakah kejadian serupa mungkin terjadi di bagian lain, dan nilai efektivitas tindakan yang diambil. Pola ini menghubungkan pelaksanaan pekerjaan, pengukuran hasil, dan perbaikan berkelanjutan."
+  ],
+  "cases": [
+   {
+    "title": "Slip gaji salah",
+    "story": "Enam pekerja melaporkan nilai lembur yang berbeda dari catatan yang sudah disetujui. Tim menemukan hubungan antara kesalahan dan kode shift baru.",
+    "rows": [
+     [
+      "Tangani dampak",
+      "Periksa seluruh transaksi dengan kode yang sama, hitung ulang nilai terdampak dan jalankan mekanisme koreksi serta komunikasi yang disetujui."
+     ],
+     [
+      "Uji penyebab",
+      "Rekonstruksi satu transaksi contoh. Jika kode baru tidak terhubung ke tabel penghitungan, cek mengapa perubahan lolos dari pengujian."
+     ],
+     [
+      "Uji efektivitas",
+      "Perbaiki pemetaan, tambahkan tes untuk kode baru dan bandingkan hasil beberapa siklus berikutnya dengan persetujuan sumber."
+     ]
+    ],
+    "lesson": "Simpan hubungan antara keluhan, daftar dampak, penyebab terverifikasi, perubahan kontrol dan hasil uji. Bukti itu menjelaskan mengapa kasus layak ditutup."
+   },
+   {
+    "title": "Dokumen versi lama",
+    "story": "Cabang masih memakai formulir onboarding lama meskipun HR pusat telah menerbitkan revisi.",
+    "rows": [
+     [
+      "Telusuri sumber",
+      "Staf mengunduh salinan dari folder lokal yang tidak terhubung ke versi terkini."
+     ],
+     [
+      "Perbaiki distribusi",
+      "Tunjuk satu sumber resmi, tandai versi lama sesuai kebijakan arsip dan komunikasikan perubahan kepada pengguna."
+     ],
+     [
+      "Verifikasi",
+      "Pilih sampel onboarding baru di beberapa cabang serta periksa apakah informasi yang sebelumnya hilang kini tercatat."
+     ]
+    ],
+    "lesson": "Mengirim ulang pengumuman mungkin membantu sementara. Pengelolaan sumber dokumen dan pemeriksaan penggunaan aktual membantu mencegah pengulangan."
+   }
+  ],
+  "insight": "Bedakan bukti bahwa tindakan sudah dilakukan dengan bukti bahwa hasilnya membaik. Keduanya diperlukan untuk membahas efektivitas secara meyakinkan."
+ },
+ "i19011": {
+  "ask": "Bagaimana menulis temuan audit tanpa melompat ke kesimpulan?",
+  "intro": [
+   "ISO 19011 memberi panduan untuk mengelola program audit, menjalankan audit dan memastikan tim audit memiliki kompetensi yang sesuai. Program audit mengatur tujuan, prioritas, sumber daya serta rangkaian audit. Rencana satu audit menjelaskan proses, lokasi, waktu, orang dan bukti yang akan ditinjau pada penugasan tertentu.",
+   "Saat menguji satu proses, bedakan kriteria yang dipakai sebagai acuan, bukti yang bisa diverifikasi dan temuan dari perbandingan keduanya. Prioritaskan area berisiko dan jaga objektivitas pemeriksa. Tentukan batas sampel agar pembaca memahami seberapa jauh hasil bisa digeneralisasi."
+  ],
+  "cases": [
+   {
+    "title": "Sampel lembur",
+    "story": "SOP internal menyatakan lembur perlu disetujui sebelum pekerjaan dilakukan. Tiga dari 20 formulir sampel tidak menampilkan persetujuan di berkas cetak.",
+    "rows": [
+     [
+      "Cari bukti alternatif",
+      "Periksa log elektronik. Dua transaksi ternyata sudah disetujui sebelum pekerjaan dimulai."
+     ],
+     [
+      "Bandingkan waktu",
+      "Satu transaksi tersisa menunjukkan persetujuan pukul 20.00, sementara lembur dimulai pukul 18.00. Periksa apakah ada pengecualian sah."
+     ],
+     [
+      "Tulis temuan",
+      "Jika tidak ada pengecualian, catat satu transaksi sampel dengan persetujuan setelah waktu mulai, lengkap dengan rujukan kriteria dan bukti."
+     ]
+    ],
+    "lesson": "Informasi tambahan mengubah dugaan tiga kasus menjadi satu kesenjangan yang terbukti. Jangan menyimpulkan persentase pelanggaran seluruh perusahaan dari sampel itu."
+   },
+   {
+    "title": "Bukti pelatihan",
+    "story": "Prosedur internal mensyaratkan operator lulus uji praktik sebelum mendapat wewenang kerja mandiri. Atasan menyerahkan daftar hadir kelas.",
+    "rows": [
+     [
+      "Kriteria",
+      "Pastikan kewajiban yang diuji adalah kelulusan praktik dan waktu pemberian wewenang."
+     ],
+     [
+      "Bukti",
+      "Cocokkan hasil uji, identitas peserta, tanggal kelulusan dan tanggal mulai bertugas mandiri."
+     ],
+     [
+      "Hasil",
+      "Bila catatan tidak tersedia, telusuri sumber lain. Bedakan bukti yang belum ditemukan dari bukti bahwa orang tersebut gagal."
+     ]
+    ],
+    "lesson": "Rencanakan verifikasi setelah tindakan korektif. Contohnya memeriksa beberapa pemberian wewenang baru untuk melihat apakah proses verifikasi berjalan."
+   }
+  ],
+  "insight": "Dalam laporan, jelaskan proses dan bukti. Hindari menyimpulkan niat seseorang tanpa dasar yang dapat diperiksa."
+ },
+ "i31000": {
+  "ask": "Bagaimana mengubah daftar risiko menjadi keputusan yang bisa dijalankan?",
+  "intro": [
+   "ISO 31000 memberi panduan agar organisasi mempertimbangkan ketidakpastian ketika menetapkan dan mengejar tujuan. Prinsipnya membantu membentuk cara berpikir, kerangka kerjanya menghubungkan tanggung jawab dengan keputusan organisasi, dan prosesnya membantu tim menilai serta menangani risiko tertentu.",
+   "Mulai dari konteks dan kriteria keputusan. Identifikasi hal yang bisa terjadi, penyebab dan konsekuensinya. Analisis kemungkinan serta dampaknya, bandingkan hasil dengan kriteria, lalu pilih perlakuan. Libatkan pihak yang terdampak, dokumentasikan alasan, dan tinjau perubahan setelah kontrol dijalankan."
+  ],
+  "cases": [
+   {
+    "title": "Payroll terlambat",
+    "story": "Tujuan HR adalah pembayaran tepat waktu dan akurat. Hanya satu orang mampu menyiapkan instruksi pembayaran, dan ia akan cuti pada minggu penutupan.",
+    "rows": [
+     [
+      "Rumuskan risiko",
+      "Karena tidak ada petugas pengganti yang siap, berkas bisa terlambat dikirim sehingga pekerja tidak menerima pembayaran sesuai jadwal."
+     ],
+     [
+      "Pilih tindakan",
+      "Siapkan pengganti dengan wewenang terbatas, pertahankan pemeriksaan independen, dan uji prosedur sebelum cuti."
+     ],
+     [
+      "Periksa sisa risiko",
+      "Meskipun petugas siap, siapa yang mengambil keputusan jika sistem bank mengalami gangguan? Tentukan mekanisme eskalasi."
+     ]
+    ],
+    "lesson": "Contoh entri daftar risiko dapat memuat pemilik proses, penyebab, kejadian, dampak, pengendalian, tenggat, hasil pengujian dan waktu evaluasi berikutnya."
+   },
+   {
+    "title": "Satu klien dominan",
+    "story": "Agensi menerima Rp70 juta dari satu klien, sementara total omzet Rp100 juta. Kontrak akan berakhir dua bulan lagi.",
+    "rows": [
+     [
+      "Paparan",
+      "Satu klien menyumbang 70% omzet. Persentase ini menunjukkan konsentrasi, bukan probabilitas kehilangan kontrak."
+     ],
+     [
+      "Skenario",
+      "Jika kontrak berhenti tanpa pengganti, omzet tersisa Rp30 juta. Hitung biaya yang dapat dihindari dan tanggal penerimaan kas berikutnya."
+     ],
+     [
+      "Keputusan",
+      "Tetapkan jadwal pembaruan kontrak, penanggung jawab pencarian klien lain dan pemicu revisi anggaran."
+     ]
+    ],
+    "lesson": "Manajemen bisa menerima konsentrasi untuk sementara jika manfaat dan kemampuan bertahan memadai. Keputusan itu perlu ditinjau saat informasi pelanggan berubah."
+   }
+  ],
+  "insight": "Matriks dan batas eskalasi adalah pilihan organisasi. Yang perlu dijelaskan kepada pimpinan ialah alasan keputusan, tindakan berikutnya dan siapa yang memantau hasilnya."
+ },
+ "i27001": {
+  "ask": "Bagaimana menjaga CV dan payroll tetap aman sekaligus bisa dipakai?",
+  "intro": [
+   "ISO/IEC 27001 menetapkan persyaratan sistem manajemen keamanan informasi. Kerahasiaan berarti hanya pihak berwenang dapat melihat data. Integritas berarti informasi dan perubahannya dapat dipercaya. Ketersediaan berarti orang berwenang dapat memperoleh informasi saat dibutuhkan. Ketiganya perlu dipertimbangkan bersama.",
+   "Tentukan ruang lingkup dan pemilik informasi, nilai risiko, pilih pengendalian yang sesuai, lalu periksa apakah pengendalian bekerja. Dalam penerapan formal, organisasi mendokumentasikan kontrol yang diperlukan dan alasan penerapannya melalui Statement of Applicability. Contoh di sini menunjukkan sebagian praktik HR dalam sistem itu."
+  ],
+  "cases": [
+   {
+    "title": "Berbagi CV",
+    "story": "Recruiter hendak membagikan CV kepada dua pewawancara untuk satu posisi. Folder induk juga berisi berkas kandidat dari klien lain.",
+    "rows": [
+     [
+      "Batasi data",
+      "Siapkan hanya profil yang relevan untuk proses yang disetujui. Periksa apakah semua informasi di berkas memang diperlukan penerima."
+     ],
+     [
+      "Batasi akses",
+      "Gunakan identitas yang berwenang dan hak minimum yang diperlukan. Tinjau akses yang diwarisi dari folder serta grup."
+     ],
+     [
+      "Akhiri akses",
+      "Setelah kegiatan selesai, tinjau dan cabut izin yang tidak lagi diperlukan. Ikuti ketentuan penyimpanan dan penghapusan organisasi."
+     ]
+    ],
+    "lesson": "Daftar penerima, bukti peninjauan izin, dan waktu pencabutan membantu menunjukkan bagaimana akses dikendalikan sepanjang proses."
+   },
+   {
+    "title": "Perubahan rekening",
+    "story": "Menjelang tanggal gajian, masuk permintaan perubahan rekening lewat pesan singkat. Jika datanya salah, pembayaran bisa dialihkan.",
+    "rows": [
+     [
+      "Verifikasi",
+      "Gunakan mekanisme konfirmasi resmi melalui kontak yang telah terdaftar. Batasi data yang diminta untuk pemeriksaan."
+     ],
+     [
+      "Kendalikan perubahan",
+      "Pisahkan petugas pengubah dan penyetuju sesuai prosedur. Simpan riwayat perubahan dengan akses terbatas."
+     ],
+     [
+      "Jaga layanan",
+      "Jika verifikasi belum selesai, eskalasikan sebelum batas transfer melalui prosedur yang disetujui agar kewajiban pembayaran tetap ditangani."
+     ]
+    ],
+    "lesson": "Kasus ini menekankan integritas data serta kelangsungan proses. Membatasi pembaca file saja belum mencegah perubahan yang keliru."
+   }
+  ],
+  "insight": "Gunakan angka dan identitas fiktif saat berlatih di situs ini. Jangan simpan CV asli, daftar gaji atau tautan yang memberi akses publik ke data pribadi."
+ },
+ "i45001": {
+  "ask": "Bagaimana HR ikut mencegah kecelakaan sebelum seseorang terluka?",
+  "intro": [
+   "ISO 45001 menetapkan persyaratan sistem manajemen keselamatan dan kesehatan kerja. Mulailah dengan membedakan bahaya, yaitu sumber potensi cedera atau gangguan kesehatan, dari risiko yang terkait dengan kemungkinan dan keparahan akibatnya bagi orang yang terpapar. Libatkan pekerja yang melakukan tugas saat menilai kondisi nyata.",
+   "Pengendalian umumnya diprioritaskan dari menghilangkan bahaya, mengganti dengan pilihan lebih aman, rekayasa teknis, pengaturan administratif, lalu alat pelindung diri. Rancang dan nilai langkah bersama personel K3 yang kompeten. HR berperan melalui kompetensi, kewenangan, komunikasi dan dukungan pelaporan."
+  ],
+  "cases": [
+   {
+    "title": "Lalu lintas gudang",
+    "story": "Dua kejadian nyaris celaka dilaporkan ketika pekerja berpindah dari ruang istirahat ke area produksi. Rute mereka melewati jalur forklift.",
+    "rows": [
+     [
+      "Pahami paparan",
+      "Libatkan pekerja dan tim K3 untuk memeriksa titik pertemuan, jam padat dan kondisi yang memengaruhi jarak pandang."
+     ],
+     [
+      "Tinjau opsi",
+      "Minta pihak kompeten mengevaluasi perubahan rute yang menghilangkan persilangan atau pemisahan fisik yang sesuai dengan lokasi."
+     ],
+     [
+      "Uji hasil",
+      "Periksa rute aktual setelah perubahan, termasuk saat pergantian shift. Tanyakan apakah pekerja masih menghadapi persilangan yang sama."
+     ]
+    ],
+    "lesson": "Catat keputusan, pemilik tindakan dan bukti peninjauan. Penurunan laporan perlu dibandingkan dengan observasi dan kemudahan melapor."
+   },
+   {
+    "title": "Pekerja baru",
+    "story": "Staf baru telah mengikuti pengenalan K3, tetapi belum menunjukkan kemampuan untuk tugas yang memerlukan otorisasi khusus.",
+    "rows": [
+     [
+      "Periksa persyaratan",
+      "Cocokkan tugas dengan matriks kompetensi, kewenangan dan ketentuan lokasi."
+     ],
+     [
+      "Siapkan pembelajaran",
+      "Atur latihan di bawah pengawasan yang sesuai dan penilaian oleh personel berwenang sebelum penugasan mandiri."
+     ],
+     [
+      "Pantau",
+      "Perbarui catatan kompetensi, tinjau perubahan tugas dan pastikan pekerja mengetahui jalur pelaporan bahaya."
+     ]
+    ],
+    "lesson": "Daftar hadir orientasi membuktikan kehadiran. Kelayakan menjalankan tugas tertentu masih perlu ditunjukkan dengan bukti yang relevan."
+   }
+  ],
+  "insight": "Menetapkan target “nol laporan” dapat membuat orang enggan melapor. Pantau juga kecepatan penanganan, mutu perbaikan dan keterlibatan pekerja."
+ },
+ "i45003": {
+  "ask": "Bagaimana menelusuri tekanan kerja tanpa menebak kondisi pribadi seseorang?",
+  "intro": [
+   "ISO 45003 memberi panduan pengelolaan risiko psikososial di dalam sistem K3. Perhatikan tuntutan pekerjaan, kejelasan peran, kendali atas cara bekerja, pola waktu, dukungan atasan dan hubungan antarpihak. Faktor tersebut bisa berubah ketika organisasi menggabungkan tim atau mengganti target.",
+   "Gunakan kombinasi data proses serta pengalaman pekerja yang dikumpulkan secara aman. Bahas kondisi yang dapat dikendalikan organisasi. Informasi seperti lembur dan absensi dapat membantu mengarahkan pertanyaan, tetapi tidak dapat menjadi dasar diagnosis kesehatan atau label terhadap individu."
+  ],
+  "cases": [
+   {
+    "title": "Permintaan bertabrakan",
+    "story": "Recruiter mendapat permintaan mendesak dari tiga manajer sekaligus. Ketiganya menyatakan posisi mereka paling penting dan meminta laporan harian dalam format yang berbeda.",
+    "rows": [
+     [
+      "Kenali sumber",
+      "Wawancara tim menunjukkan banyak waktu habis menyelaraskan prioritas dan menyalin data tiga kali."
+     ],
+     [
+      "Uji perubahan",
+      "Tetapkan satu pemilik keputusan prioritas, sepakati kriteria urgensi dan gunakan laporan status bersama dengan izin yang sesuai."
+     ],
+     [
+      "Pantau dampak",
+      "Setelah empat minggu, bandingkan konflik prioritas, waktu administrasi, jeda istirahat dan masukan tim."
+     ]
+    ],
+    "lesson": "Jika beban administrasi berkurang tetapi tuntutan total masih melampaui kapasitas, evaluasi volume lowongan yang bisa ditangani setiap orang."
+   },
+   {
+    "title": "Lonjakan lembur",
+    "story": "Lembur pada satu divisi naik dari 60 menjadi 120 jam per bulan setelah restrukturisasi. Jumlah orang yang melapor ke HR sangat sedikit.",
+    "rows": [
+     [
+      "Periksa pola",
+      "Bandingkan jam per orang, perubahan tugas, variasi shift dan volume pekerjaan. Lihat apakah beban terkonsentrasi pada peran tertentu."
+     ],
+     [
+      "Dengarkan dengan aman",
+      "Sediakan jalur masukan yang tidak mengharuskan pekerja melapor langsung kepada orang yang menjadi sumber masalah."
+     ],
+     [
+      "Tinjau kontrol",
+      "Bersama pekerja dan tim K3, evaluasi pembagian tugas, waktu pemulihan dan dukungan yang tersedia."
+     ]
+    ],
+    "lesson": "Rendahnya jumlah keluhan bisa berkaitan dengan hambatan pelaporan. Jangan menganggapnya bukti bahwa situasi aman tanpa peninjauan lain."
+   }
+  ],
+  "insight": "Bagikan tema agregat dan tindak lanjut yang bisa diperiksa. Hindari menyertakan nama atau kutipan yang membuat pelapor mudah dikenali."
+ },
+ "i14001": {
+  "ask": "Bagaimana membedakan aktivitas, aspek lingkungan, dan dampaknya?",
+  "intro": [
+   "ISO 14001 menetapkan persyaratan sistem manajemen lingkungan. Aktivitas adalah pekerjaan yang dilakukan. Aspek adalah bagian dari pekerjaan yang berinteraksi dengan lingkungan, misalnya pemakaian air. Dampak adalah perubahan yang mungkin timbul, misalnya tekanan pada ketersediaan sumber air setempat.",
+   "Organisasi menilai aspek yang penting dalam konteks operasinya, meninjau kewajiban kepatuhan, menetapkan sasaran dan pengendalian, lalu mengevaluasi hasil. Perhatikan juga tahapan yang dapat dipengaruhi, seperti pembelian, pemakaian dan penanganan akhir. HR membantu memastikan pemegang peran memahami tanggung jawab dan mampu melaksanakannya."
+  ],
+  "cases": [
+   {
+    "title": "Air pencucian",
+    "story": "Pabrik memakai 10.000 liter air untuk 1.000 unit produk. Bulan berikutnya pemakaian turun menjadi 9.000 liter, tetapi produksi juga turun menjadi 700 unit dengan jenis produk sebanding.",
+    "rows": [
+     [
+      "Volume total",
+      "Penggunaan air turun 1.000 liter atau 10%."
+     ],
+     [
+      "Intensitas awal",
+      "10.000 liter ÷ 1.000 unit = 10 liter per unit."
+     ],
+     [
+      "Intensitas baru",
+      "9.000 ÷ 700 ≈ 12,86 liter per unit. Kebutuhan per unit naik sekitar 28,6%."
+     ]
+    ],
+    "lesson": "Periksa frekuensi pencucian, ukuran batch dan beban penggunaan air tetap bersama tim terkait. Pertahankan persyaratan higienitas dan keamanan saat menilai opsi."
+   },
+   {
+    "title": "Limbah kemasan",
+    "story": "Gudang ingin mengurangi kemasan sekali pakai dengan mengganti sebagian karton menjadi wadah pakai ulang.",
+    "rows": [
+     [
+      "Bandingkan aspek",
+      "Catat bahan kemasan, perjalanan pengembalian, kebutuhan pencucian, tingkat kerusakan dan akhir masa pakai wadah."
+     ],
+     [
+      "Uji terbatas",
+      "Pilih satu rute dan jumlah pengiriman sebanding. Tentukan siapa yang menerima, memeriksa dan mengembalikan wadah."
+     ],
+     [
+      "Evaluasi",
+      "Bandingkan berat limbah per pengiriman, jumlah penggunaan ulang, sumber daya tambahan dan dampak pada mutu produk."
+     ]
+    ],
+    "lesson": "Penurunan karton di gudang belum menggambarkan seluruh dampak jika beban transportasi atau pemakaian sumber daya lain naik signifikan."
+   }
+  ],
+  "insight": "Catatan pelatihan dapat membantu membuktikan kesiapan pekerja. Data operasi membantu menilai apakah pengendalian memang memperbaiki kinerja lingkungan."
+ }
+};
+
+
+// Rangkaian topik dalam setiap bab
+const chapterIntro={
+'Rekrutmen':'Mulai dengan hasil kerja yang dibutuhkan tim. Gunakan kebutuhan itu untuk menyaring pelamar, menilai bukti saat wawancara dan membuat penawaran. Bandingkan waktu, biaya dan hasilnya untuk melihat tahap mana yang perlu diperbaiki.',
+'HR Operations':'Ikuti perjalanan karyawan sejak menyiapkan dokumen, akses dan jadwal sampai menutup seluruh kewajiban saat keluar. Bayangkan kamu menggantikan staf HR yang sedang cuti. Catatan apa saja yang kamu perlukan untuk melanjutkan pekerjaannya dengan aman?',
+'Payroll & ComBen':'Pahami lebih dulu cara membaca slip seorang pekerja. Lanjutkan dengan pemeriksaan pembayaran satu tim, lalu gunakan struktur imbalan untuk menilai posisi gaji antarjabatan. Masing-masing membutuhkan data dan pembanding berbeda.',
+'Talent & organisasi':'Berapa orang yang dibutuhkan, kemampuan apa yang perlu dibangun, dan apa yang membuat tim bertahan? Hubungkan proyeksi beban, arus keluar, hasil kerja, pelatihan dan desain organisasi agar rekomendasimu menjawab penyebab masalah.',
+'Keuangan':'Gunakan tiga sudut pandang. Laporan laba rugi menjelaskan hasil usaha selama periode tertentu, neraca memperlihatkan posisi aset dan kewajiban pada suatu tanggal, dan arus kas menelusuri perpindahan uang. Coba ikuti satu penjualan kredit melalui ketiganya.',
+'Anggaran & perencanaan':'Tentukan dulu berapa penjualan yang dibutuhkan agar biaya tertutup. Susun rencana dari volume dan kebutuhan sumber daya tersebut. Bandingkan realisasi dengan rencana serta riwayat pertumbuhan sebelum memperbarui proyeksi.',
+'Human capital':'Dalam rapat manajemen, sandingkan biaya orang dengan omzet, laba, jam kerja dan hasil layanan. Kamu akan berlatih membedakan perubahan kinerja bisnis dari perubahan cara menghitung jumlah orang.',
+'Sales & marketing':'Ikuti perjalanan pelanggan dari kontak pertama sampai pesanan berulang. Hubungkan peluang yang menjadi transaksi, ongkos mendapatkan klien dan kontribusi yang tersisa setelah biaya iklan.',
+'Operasi & kualitas':'Mulai dari waktu tersedia, lanjutkan ke unit yang layak, lalu periksa apakah hasil sampai ke pelanggan sesuai janji. Satu lini yang makin cepat belum tentu membuat pengiriman tepat waktu jika proses berikutnya kewalahan.',
+'Strategi & risiko':'Tentukan perubahan yang ingin dicapai, tanda keberhasilannya dan efek samping yang perlu dicegah. Setelah itu, pertimbangkan apa yang bisa mengganggu tujuan dan siapa yang akan mengendalikan risikonya.',
+'Human resources':'Ketujuh topik ini membahas keputusan SDM dari perencanaan dan rekrutmen sampai pembelajaran, tata kelola, inklusi, data dan pelaporan. Pilih satu keputusan HR yang kamu kenal, lalu telusuri proses, orang yang bertanggung jawab, dan bukti yang mendukungnya.',
+'Manajemen & audit':'Bedakan peran masing-masing standar. ISO 9001 membahas sistem mutu, ISO 19011 membantu merancang dan melakukan audit, ISO 31000 membahas ketidakpastian, dan ISO/IEC 27001 mengatur sistem keamanan informasi. Satu proses payroll dapat ditinjau melalui keempatnya.',
+'K3 & lingkungan':'Mulailah dari aktivitas kerja sehari-hari. Periksa potensi bahaya fisik dan psikososial bagi pekerja, lalu dampak aktivitas terhadap lingkungan. Libatkan pekerja dan orang yang kompeten saat mengevaluasi pengendalian.'
+};
+const focusCase={}, examplesOf=t=>[t.inputs.map(v=>v[1]),expanded[t.id].preset];
+function chapterMap(t){
+ const members=list.filter(u=>u.ch===t.ch&&u.sub===t.sub);
+ return `<details class="chapter-map"><summary>${ic('stack',16)} Peta bab · ${t.ch}</summary><p>${chapterIntro[t.ch]}</p><div class="row">${members.map(a=>a.id===t.id?'<strong class="chip">'+a.title+'</strong>':anchor(a.id,a.title,'chip')).join('')}</div></details>`
+}
+function lessonNavigation(t){
+ return `<div class="jump" aria-label="Bagian subbab">${btn('jump:pengantar',ic('book',16)+'Konsep','textjump')}${btn('jump:contoh',ic('clip',16)+'2 contoh','textjump')}${btn('jump:praktik',ic(t.inputs?'tune':'bulb',16)+(t.inputs?'Simulasi':'Latihan'),'textjump')}${G[t.id]?.length?btn('jump:kamus','Kamus','textjump'):''}</div>`;
+}
+function explainTopic(t){
+ const d=expanded[t.id],num=focusCase[t.id]||0;
+ return `<section id="pengantar" class="pengantar"><h2>${d.ask}</h2>${d.intro.map(p=>'<p>'+h(p)+'</p>').join('')}</section>
+ <section id="contoh" class="worked ${t.sub}"><div class="headExample">${star(3)}<div><small>Contoh penerapan</small><h2>${t.inputs?'Bandingkan dua skenario':'Dua situasi di tempat kerja'}</h2></div></div>
+ <div class="options" role="group" aria-label="Pilih contoh">${d.cases.map((ex,i)=>btn('example:'+i,'<b>'+('AB'[i])+'</b><span>'+h(ex.title)+'</span>','opt',`aria-pressed="${num===i}" aria-controls="exBody"`)).join('')}</div>
+ <div id="exBody" aria-live="polite">${sampleBody(t,num)}</div></section>
+ <div class="insight">${ic('bulb',22)}<p>${h(d.insight)}</p></div>`
+}
+function sampleBody(t,i){
+ const ex=expanded[t.id].cases[i];
+ return `<p class="story">${h(ex.story)}</p><ol class="workedrows">${ex.rows.map(([key,value],ix)=>`<li><span>${ix+1}</span><div><b>${h(key)}</b><p>${h(value)}</p></div></li>`).join('')}</ol>
+ <div class="lessoncall"><strong>${t.inputs?'Cara membaca hasil':'Implikasi untuk tim'}</strong><p>${h(ex.lesson)}</p></div>
+ <div class="row exActions">${t.inputs?btn('simulate:'+i,ic('tune',16)+'Coba angka '+('AB'[i]),'primary'):btn('jump:praktik',ic('play',15,true)+'Coba latihan','primary')}${btn('switch:'+(1-i),'Baca contoh '+('AB'[1-i]),'ghost')}</div>`
+}
+function presetControls(t){
+ return `<div class="presetControls"><span>Pilih data</span>${expanded[t.id].cases.map((ex,i)=>btn('preset:'+i,'Contoh '+('AB'[i]),'smallpreset',`aria-pressed="false" title="${h(ex.title)}"`)).join('')}<span id="currentSet"></span></div>`
+}
+function showPreset(){
+ const el=$('#currentSet');if(!el||!current?.inputs)return;
+ let match=examplesOf(current).findIndex(numbers=>numbers.every((v,i)=>Math.abs(v-vals[i])<.000001));
+ document.querySelectorAll('.smallpreset').forEach((button,i)=>button.setAttribute('aria-pressed',match===i));
+ el.textContent=match===-1?'Angka bebas':expanded[current.id].cases[match].title;
+}
+function changeExample(i){
+ if(current.inputs){vals=examplesOf(current)[i].slice();sync()}
+ focusCase[current.id]=i;
+ document.querySelectorAll('#contoh .opt').forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
+ $('#exBody').innerHTML=sampleBody(current,i)
+}
+function jumpTo(id){let el=document.getElementById(id);if(el)el.scrollIntoView({block:'start'})}
+function quickLinks(t){
+ let extras={payroll:['BPJS Ketenagakerjaan · Iuran','https://www.bpjsketenagakerjaan.go.id/artikel/18913/artikel-berapa-besaran-iuran-jht%2C-jkk%2C-jkm%2C-jp-dan-jkp'],cutoff:['DJP · Contoh PPh 21','https://www.pajak.go.id/sites/default/files/lampiran/Lampiran%20PMK%20168%202023.pdf'],contract:['JDIH Kemnaker · PP 35/2021','https://jdih.kemnaker.go.id/peraturan/detail/1723/peraturan-pemerintah-nomor-35-tahun-2021/']};
+ const a=extras[t.id];
+ return a?'<p class="more-source">'+external(a[1],a[0],'link')+'</p>':''
+}
+
+
 
 const $=s=>document.querySelector(s),main=$('main'), modal=$('#modal'), h=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const icons={
@@ -651,7 +3279,7 @@ const external=(url,label,cls='ghost')=>`<a class="${cls}" target="_blank" rel="
 const group=s=>subjects.find(a=>a[0]===s), findGroup=s=>list.filter(t=>t.sub===s),chapters=s=>[...new Set(findGroup(s).map(t=>t.ch))];
 const names={home:'Beranda',hr:'HR Playbook',biz:'Business Terms',iso:'ISO',try:'Try Out',cases:'Studi Kasus'};
 const stateKey='nana.knowledge-lab.v1',empty=()=>({done:[],fav:[],notes:{},links:{},scores:{},last:'',pos:{}});
-let focusTerm=null;let state=empty(),localOK=true,session=null,tm,part='',current,vals=[],sims={},stage=0,answered=-1,gloIndex=0,lev={try:0,cases:0},sessions={},noteID='';
+let sampleSearch=null;let focusTerm=null;let state=empty(),localOK=true,session=null,tm,part='',current,vals=[],sims={},stage=0,answered=-1,gloIndex=0,lev={try:0,cases:0},sessions={},noteID='';
 function driveURL(s){try{const u=new URL(s);return ['drive.google.com','docs.google.com'].includes(u.hostname)&&u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&u.pathname.length>1?u.href:''}catch{return ''}}
 function loadData(d,merge=false){
  if(!d||typeof d!=='object'||!(d.links&&typeof d.links==='object'))throw Error();
@@ -686,7 +3314,7 @@ function chrome(){
 }
 function home(){
  let Go=state.last||'brief';if(state.done.includes(Go)&&state.done.length<list.length){let seq=list.slice(list.indexOf(L[Go])+1).concat(list);Go=seq.find(t=>!state.done.includes(t.id)).id}
- return `<section class="hero">${sky()}<div class="intro"><h1>Hai, <em>Nana!</em> <svg viewBox="0 0 52 50" aria-hidden="true">${sparkle(21,28,18,'#ffbf23')+sparkle(40,10,9,'#ffcc44')+sparkle(43,34,6,'#ffbd34')}</svg></h1><p>Aku Bintang, teman belajarmu. Yuk, coba satu materi hari ini!</p><div class="row">${anchor(Go,ic('play',15,true)+(state.last?'Lanjut belajar':'Mulai belajar'),'primary')}${btn('progress',ic('graph',17)+'Progresku','light')}</div></div></section>
+ return `<section class="hero">${sky()}<div class="intro"><h1>Hai, <em>Nana!</em> <svg viewBox="0 0 52 50" aria-hidden="true">${sparkle(21,28,18,'#ffbf23')+sparkle(40,10,9,'#ffcc44')+sparkle(43,34,6,'#ffbd34')}</svg></h1><p>Aku Bintang, teman belajarmu. Yuk, belajar lewat contoh!</p><div class="row">${anchor(Go,ic('play',15,true)+(state.last?'Lanjut belajar':'Mulai belajar'),'primary')}${btn('progress',ic('graph',17)+'Progresku','light')}</div></div></section>
  <section><div class="section-title"><h2>${ic('book',25)}Materi belajar</h2>${btn('search',ic('find',18)+'<span>Cari materi atau istilah</span><kbd>/</kbd>','search','aria-label="Cari materi atau istilah"')}</div>
  <div class="courses">${subjects.map(([s,n,d],i)=>anchor(s,`<div class="cover"><small>${chapters(s).length} bab</small>${item(i)}</div><h3>${n}</h3><p>${d}</p>${meter(s)}`,'course '+s)).join('')}</div></section>
  <section><div class="section-title"><h2>${ic('trophy',25)}Zona latihan</h2></div>
@@ -699,8 +3327,8 @@ function popup(title,html){
 function hit(t,meta,txt){return anchor(t.id,`<span class="doticon ${t.sub}">${ic(state.done.includes(t.id)?'check':'book',17)}</span><div><small>${h(meta)}</small><strong>${t.title}</strong>${txt?'<p>'+h(txt)+'</p>':''}</div>`,'hit')}
 function search(q=''){
  let clean=s=>s.toLowerCase().replace(/[^\p{L}\d]/gu,'');
- let query=clean(q),arr=list.map(t=>{let words=(G[t.id]||[]).map(w=>w[0]).filter(w=>clean(w).includes(query)),priority=clean(t.title).includes(query)?3:words.length?2:clean([names[t.sub],t.ch,t.desc,t.formula||''].join(' ')).includes(query)?1:0;return {t,words,priority}}).filter(o=>o.priority).sort((a,b)=>b.priority-a.priority);
- $('#matches').innerHTML=`<small>${arr.length} subbab ditemukan</small>`+arr.map(({t,words})=>hit(t,names[t.sub]+' · '+t.ch,query?words.join(' · '):'')).join('')+(!arr.length?'<p>Coba kata lain seperti “ECTO”, “payroll” atau “30405”.</p>':'');
+ let query=clean(q),arr=list.map(t=>{let words=(G[t.id]||[]).map(w=>w[0]).filter(w=>clean(w).includes(query)),priority=clean(t.title).includes(query)?3:words.length?2:clean([names[t.sub],t.ch,t.desc,t.formula||'',expanded[t.id].ask,...expanded[t.id].intro,expanded[t.id].insight].join(' ')).includes(query)?1:0;let ex=-1;if(!priority){ex=expanded[t.id].cases.findIndex(c=>clean([c.title,c.story,c.rows.flat().join(' '),c.lesson].join(' ')).includes(query));if(ex>=0)priority=0.5}return {t,words,priority,ex}}).filter(o=>o.priority).sort((a,b)=>b.priority-a.priority);
+ $('#matches').innerHTML=`<small>${arr.length} subbab ditemukan</small>`+arr.map(({t,words,ex})=>hit(t,names[t.sub]+' · '+t.ch,ex>=0?'Contoh '+('AB'[ex])+' · '+expanded[t.id].cases[ex].title:query?words.join(' · '):'')).join('')+(!arr.length?'<p>Coba kata lain seperti “ECTO”, “payroll” atau “30405”.</p>':'');
 }
 function showSearch(){popup('Cari materi',`<input type="search" id="q" aria-label="Kata kunci" placeholder="ECTO, interview, ISO 9001…"><div id="matches"></div>`);$('#q').oninput=e=>search(e.target.value);search();$('#q').focus()}
 function saved(){let a=list.filter(t=>state.fav.includes(t.id)||state.notes[t.id]);popup('Tersimpan & catatan',(a.length?a.map(t=>hit(t,(state.fav.includes(t.id)?'Disimpan · ':'')+names[t.sub],state.notes[t.id]?.slice(0,140))).join(''):`<div class="empty">${star(2)}<h3>Belum ada materi tersimpan</h3><p>Ketuk ikon pita di judul materi atau tulis catatan pertamamu.</p>${anchor('hr','Buka HR Playbook','primary')}</div>`)+btn('account',ic('drive')+'Kelola tautan & cadangan','ghost wide'))}
@@ -753,17 +3381,17 @@ function lesson(t){
  return `<div class="layout"><aside aria-label="Daftar bab">${sidebar(t)}</aside><article>
  <div class="crumb"><div>${btn('catalog',ic('menu',17)+'Daftar bab','catalog')}<span>${names[t.sub]} &nbsp;/&nbsp; ${t.ch}</span></div><div class="row">${iconBtn('search','find','Cari materi')}${iconBtn('fav','bookmark',fav?'Hapus dari tersimpan':'Simpan materi',fav)}</div></div>
  <h1>${t.title}</h1><p class="lead">${t.desc}</p>
- <div id="refs">${refLink(t)}</div>
+ <div id="refs">${refLink(t)}</div>${quickLinks(t)}${chapterMap(t)}${lessonNavigation(t)}${explainTopic(t)}
  ${t.inputs?simulator(t):process(t)}
- ${G[t.id]?.length?`<section class="block"><h3>${ic('book')} Kamus ringkas</h3><div class="row gloss">${G[t.id].map(([word],i)=>btn('gloss:'+i,word,'chip')).join('')}</div><div id="explain"></div></section>`:''}
+ ${G[t.id]?.length?`<section class="block" id="kamus"><h3>${ic('book')} Kamus ringkas</h3><div class="row gloss">${G[t.id].map(([word],i)=>btn('gloss:'+i,word,'chip')).join('')}</div><div id="explain"></div></section>`:''}
  <section class="related"><h3>Materi terkait</h3><div class="row">${t.related.map(id=>anchor(id,ic('stack',16)+L[id].title,'chip')).join('')}</div></section>
  <div class="finish row">${btn('done',ic('check')+(done?'Sudah selesai':'Tandai selesai'),done?'ghost ok':'primary')}${anchor(next?.id||'try',next?'Subbab berikutnya':'Coba Try Out','ghost')}</div>
- <p class="fine">${part==='iso'?'Ringkasan belajar dan contoh penerapan mandiri. Rujuk edisi resmi untuk persyaratan lengkap. Edisi panduan di Drive bisa berbeda.':'Angka untuk latihan. Sesuaikan indikator dengan konteks organisasi dan cek aturan terbaru untuk keputusan nyata.'}</p>
+ <p class="fine">${part==='iso'?'Kedua situasi adalah ilustrasi penerapan. Prosedur, angka dan format bukti pada contoh tidak ditetapkan sebagai aturan ISO. Rujuk edisi resmi untuk persyaratan lengkap. Edisi panduan di Drive bisa berbeda.':'Semua contoh dan angka merupakan simulasi belajar. Sesuaikan indikator dengan konteks organisasi dan cek aturan terbaru untuk keputusan nyata.'}</p>
  </article></div>`
 }
 function simulator(t){
- return `<section class="block simulator"><div class="split"><h3>${ic('tune')} Simulasi</h3>${btn('restore',ic('restore',15)+'Reset','link')}</div>
- <p class="formula">${t.formula}</p>
+ return `<section class="block simulator" id="praktik"><div class="split"><h3>${ic('tune')} Simulasi</h3>${btn('restore',ic('restore',15)+'Reset','link')}</div>
+ <p class="formula">${t.formula}</p>${presetControls(t)}
  <div class="experiment"><div class="sliders">${t.inputs.map(([name,def,min,max,step],i)=>`<div class="range"><label for="s${i}">${name}</label><input type="number" aria-label="${name}" id="num${i}" step="${step}" min="${min}" max="${max}" data-number="${i}" value="${vals[i]}"><input type="range" min="${min}" max="${max}" step="${step}" id="s${i}" data-slider="${i}" value="${vals[i]}"></div>`).join('')}</div><div class="result" id="chart" aria-live="polite"></div></div>
  <div class="talk">${star(3)}<div><b>Tantangan Bintang</b><p>${t.challenge}</p></div></div></section>`;
 }
@@ -783,10 +3411,10 @@ function draw(){
  let t=current,r=t.run(...vals);
  t.inputs.forEach(([name,def,min,max,step],i)=>{$('#s'+i).style.setProperty('--val',100*(vals[i]-min)/(max-min)+'%')});
  $('#chart').innerHTML=typeof r==='string'?`<div class="bad">${star(2)}<p>${r}</p></div>`:`<small>${r.label}</small>${r.kind==='ring'?'':'<strong class="big">'+r.value+'</strong>'}${graph(r)}<p>${r.say}</p>`;
- sims[t.id]=vals.slice()
+ sims[t.id]=vals.slice();showPreset()
 }
 function sync(){vals.forEach((v,i)=>{$('#s'+i).value=v;$('#num'+i).value=v});draw()}
-function process(t){return `<section class="block"><h3>${ic('stack')} Langkah praktik</h3><div class="flow">${t.flow.map(([title],i)=>btn('step:'+i,ic(['find','tune','check'][i])+title,'node')).join('')}</div>
+function process(t){return `<section class="block" id="praktik"><h3>${ic('stack')} Langkah praktik</h3><div class="flow">${t.flow.map(([title],i)=>btn('step:'+i,ic(['find','tune','check'][i])+title,'node')).join('')}</div>
  <div id="steptext"></div><div class="decision"><strong>${t.question}</strong><div id="choice"></div></div></section>`}
 function paintSteps(){
  document.querySelectorAll('.node').forEach((e,i)=>{e.classList.toggle('chosen',i===stage);e.setAttribute('aria-pressed',stage===i)});
@@ -839,6 +3467,7 @@ function render(preserve=false){
  main.innerHTML=(s==='home'?home():current?lesson(current):quizPage())+(!localOK?'<p>Data hanya tersedia selama sesi ini. Gunakan ekspor cadangan.</p>':'');
  document.title=(current?.title||names[part])+' · Nana’s Lab';
  if(current){if(current.inputs)draw();else {order=shuffled([0,1,2]);paintSteps();paintAnswers()}if(G[current.id]?.length)paintGloss()}
+ if(current){let e=document.querySelector('aside .here'),side=$('aside');if(e&&side&&side.clientHeight>0){let gap=e.getBoundingClientRect().bottom-side.getBoundingClientRect().bottom;if(gap>0)side.scrollTop+=gap+18}}
  let active=$('nav .active');if(active)$('nav').scrollLeft=active.offsetLeft-$('nav').offsetLeft-15;
  window.scrollTo(0,preserve?pos:0);scrollTerm()
 }
@@ -871,7 +3500,7 @@ document.addEventListener('focusout',e=>{let el=e.target;if(el.dataset.number!==
 modal.addEventListener('click',e=>{if(e.target===modal&&e.offsetX>=0&&e.offsetY>=0){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!modal.open&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();showSearch()}});
 document.addEventListener('click',e=>{
- let a=e.target.closest('a[href^="#"]');if(a){let clicked=a.hash.slice(1),needle=$('#q')?.value.trim().toLowerCase();if(a.closest('#matches')&&needle&&G[clicked]){let idx=G[clicked].findIndex(([key])=>key.toLowerCase().includes(needle));if(idx>=0)focusTerm={clicked,idx}}modal.close();if(a.hash===location.hash){if(focusTerm)scrollTerm();else window.scrollTo(0,0)}return}
+ let a=e.target.closest('a[href^="#"]');if(a){let clicked=a.hash.slice(1),needle=$('#q')?.value.trim().toLowerCase();if(a.closest('#matches')&&needle&&a.querySelector('p')?.textContent.startsWith('Contoh ')){sampleSearch={id:clicked,num:a.querySelector('p').textContent.startsWith('Contoh B')?1:0}}else if(a.closest('#matches')&&needle&&G[clicked]){let idx=G[clicked].findIndex(([key])=>key.toLowerCase().includes(needle));if(idx>=0)focusTerm={clicked,idx}}modal.close();if(a.hash===location.hash){if(focusTerm||sampleSearch)scrollTerm();else window.scrollTo(0,0)}return}
  let b=e.target.closest('[data-do]');if(!b)return;
  let [act,m,n]=b.dataset.do.split(':'),v=Number(m)||0,id=current?.id;
  switch(act){
@@ -891,7 +3520,10 @@ document.addEventListener('click',e=>{
  case 'catalog':popup('Daftar bab',`<div class="mobilelist">${sidebar(current)}</div>`);break;
  case 'fav':toggle('fav',id);b.outerHTML=iconBtn('fav','bookmark',state.fav.includes(id)?'Hapus dari tersimpan':'Simpan materi',state.fav.includes(id));if(localOK)toast(state.fav.includes(id)?'Materi ditambahkan ke Tersimpan':'Dihapus dari Tersimpan');break;
  case 'done':toggle('done',id);b.innerHTML=ic('check')+(state.done.includes(id)?'Sudah selesai':'Tandai selesai');b.className=state.done.includes(id)?'ghost ok':'primary';$('aside').innerHTML=sidebar(current);if(localOK)toast(state.done.length+' dari '+list.length+' subbab selesai');break;
- case 'restore':vals=current.inputs.map(r=>r[1]);sync();break;
+ case 'jump':jumpTo(m);break;
+ case 'example':case 'switch':changeExample(v);if(act==='switch')jumpTo('contoh');break;
+ case 'simulate':case 'preset':changeExample(v);if(act==='simulate')jumpTo('praktik');break;
+ case 'restore':changeExample(0);break;
  case 'cell':vals[0]=v;vals[1]=+n;sync();break;
  case 'step':stage=v;paintSteps();break;
  case 'pick':answered=v;paintAnswers();$('#choice .feedback').scrollIntoView({block:'nearest'});break;
@@ -945,6 +3577,7 @@ function openTerm(i){
 
 
 function scrollTerm(){
+ if(sampleSearch){if(sampleSearch.id===current?.id){changeExample(sampleSearch.num);jumpTo('contoh')}sampleSearch=null}
  if(!focusTerm)return;
  if(focusTerm.clicked===current?.id){gloIndex=focusTerm.idx;paintGloss();$('.gloss').closest('section').scrollIntoView({block:'center'})}
  focusTerm=null
